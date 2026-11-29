@@ -322,7 +322,7 @@ const DAYS=[
   {n:'返 Airbnb 瞓晏覺',d:'落完水抖返夠',w:'m',e:0,ic:'rest'},
   {n:'SkyPoint 觀景台',d:'Surfers Paradise 高空睇成個海岸',w:'gb',e:1,ic:'city',m:'SkyPoint Observation Deck'},
   {n:'Aquaduck 鴨仔船',d:'先喺陸地遊市區，再直接落河變快艇；坐住玩，全家都啱',w:'gmdb',e:0,ic:'boat',m:'Aquaduck Surfers Paradise'}]},
- {a:18,b:22,w:'gm',f:'螢火蟲夜遊：Natural Bridge（姑姐、媽咪）',x:'已買 2 張（Viator），14/12 先扣款。18:00 出發，大約 22:00 返；Springbrook 雨林行山徑入洞睇藍光蟲，著好行嘅鞋、帶外套。有酒店接送，接人地點睇確認 email；出發前食定晚飯',ic:'lights',tk:'T',m:'Natural Bridge Springbrook National Park',links:[{t:'Viator：Natural Bridge 螢火蟲洞團',u:'https://www.viator.com/en-AU/tours/Surfers-Paradise/Glow-Worm-Cave-and-Natural-Bridge-Tour-from-Gold-Coast/d22738-2138G37'}]}]},
+ {a:18,b:22,w:'gm',f:'螢火蟲夜遊：Natural Bridge（姑姐、媽咪）',x:'✓ 已買 2 張（Viator，AU$184），15/12 先扣款；15/12 18:00 前可以免費取消或改期。18:00 喺 Novotel Surfers Paradise（Surfers Paradise Blvd 同 Hanlan St 交界）集合上車，大約 22:00 返；Springbrook 雨林行山徑入洞睇藍光蟲，著好行嘅鞋、帶外套。出發前食定晚飯',ic:'lights',tk:'T',m:'Natural Bridge Springbrook National Park',links:[{t:'Viator：Natural Bridge 螢火蟲洞團',u:'https://www.viator.com/en-AU/tours/Surfers-Paradise/Glow-Worm-Cave-and-Natural-Bridge-Tour-from-Gold-Coast/d22738-2138G37'}]}]},
 {dd:17,wd:'四',tt:'自由活動',ev:[1,2],items:[
  {a:9,b:11.5,id:'s17a',q:'上午？',o:[
   {n:'第二轉落水',d:'琴日揀剩嗰樣，或者再出海',w:'gb',e:2,ic:'snorkel'},
@@ -347,7 +347,7 @@ const DAYS=[
   {n:'Miami Marketta 夜市',d:'世界各地街頭小食加 live music，唔使訂位',w:'gmb',e:1,ic:'market',u:'https://www.miamimarketta.com'}]}]},
 {dd:18,wd:'五',tt:'動物園、送機',ev:[2],items:[
  {a:9,b:14,id:'s18z',q:'去邊個動物園？',o:[
-  {n:'Currumbin Wildlife Sanctuary',d:'9am 至 4pm；樹熊、袋鼠，離黃金海岸機場大約 5 分鐘',w:'gmdb',e:1,ic:'koala',u:'https://currumbinsanctuary.com.au/visit/'},
+  {n:'Currumbin Wildlife Sanctuary',d:'✓ 已買 5 張（AU$356.12）。9am 至 4pm；樹熊、袋鼠，離黃金海岸機場大約 5 分鐘',w:'gmdb',e:1,ic:'koala',u:'https://currumbinsanctuary.com.au/visit/'},
   {n:'Lone Pine 樹熊保護區',d:'喺 Brisbane，如果喺 Brisbane 機場上機就順路',w:'mdb',e:1,ic:'koala',m:'Lone Pine Koala Sanctuary'},
   {n:'Sea World',d:'海洋主題樂園，要行多啲',w:'gb',e:2,ic:'snorkel',u:'https://themeparks.com.au',m:'Sea World Gold Coast'}]},
  {a:18,b:20,f:'送爸爸同哥哥去機場',x:'確認邊個機場、幾點航班；媽咪同姑姐之後住邊度',ic:'plane'}]},
@@ -478,10 +478,10 @@ const today=()=>{const n=new Date(Date.now()+10*36e5);return{y:n.getUTCFullYear(
 {const t=today();if(t.y===2026&&t.mo===11&&t.d>=14&&t.d<=27)cur=t.d-14}
 let ro=false,ver=-1,busyC=false,openKey=null,leg=DAYS[cur].leg;
 const flash=t=>{const s=$('st');s.textContent=t;s.classList.add('show');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('show'),2400)};
-const leader=sl=>{const v=S.votes[sl.id]||{};let best=-1,bc=0;sl.o.forEach((o,i)=>{const c=(v[i]||[]).length;if(c>bc){bc=c;best=i}});return best<0?null:sl.o[best]};
+const leader=sl=>{const bi=sl.o.findIndex((o,i)=>S.bought['v:'+sl.id+':'+i]);if(bi>=0)return sl.o[bi];const v=S.votes[sl.id]||{};let best=-1,bc=0;sl.o.forEach((o,i)=>{const c=(v[i]||[]).length;if(c>bc){bc=c;best=i}});return best<0?null:sl.o[best]};
 function allEv(){const out=[];
  DAYS.forEach((d,di)=>d.items.forEach((it,k)=>{const key=di+'-'+k,ov=S.times[key],L=it.id?leader(it):null,nd=ov&&ov.d>=14&&ov.d<=27?ov.d-14:di;
-  out.push({key,di:nd,moved:!!ov,a:ov?ov.a:it.a,b:ov?ov.b:it.b,slot:it.id?it:null,L,ttl:it.id?(L?L.n:it.q):it.f,sub:it.id?(L?'投票領先':'未決定，撳嚟投票'):(it.x||''),ic:it.id?(L?L.ic:''):it.ic,w:it.id?(L?L.w:d.ppl):d.ppl,vot:it.id?Object.values(S.votes[it.id]||{}).flat():[],fx:it.id?null:it,...(it.w&&!it.id?{w:it.w}:{})})}));
+  out.push({key,di:nd,moved:!!ov,a:ov?ov.a:it.a,b:ov?ov.b:it.b,slot:it.id?it:null,L,ttl:it.id?(L?L.n:it.q):it.f,sub:it.id?(L?(S.bought['v:'+it.id+':'+it.o.indexOf(L)]?'已定，已買／已訂':'投票領先'):'未決定，撳嚟投票'):(it.x||''),ic:it.id?(L?L.ic:''):it.ic,w:it.id?(L?L.w:d.ppl):d.ppl,vot:it.id?Object.values(S.votes[it.id]||{}).flat():[],fx:it.id?null:it,...(it.w&&!it.id?{w:it.w}:{})})}));
  S.custom.forEach(c=>out.push({key:'c'+c.id,di:c.d-14,a:c.a,b:c.b,cus:c,ttl:c.t,sub:(P[c.w]?P[c.w].n:'')+' 加',ic:'',w:(DAYS[c.d-14]||{}).ppl||'gmdb',cc:P[c.w]?P[c.w].c:'var(--k-gray)',vot:[]}));
  return out}
 function evOf(di){const out=allEv().filter(e=>e.di===di);
@@ -492,10 +492,11 @@ function evOf(di){const out=allEv().filter(e=>e.di===di);
 const dim=e=>filt.length&&!filt.some(k=>e.w.includes(k));
 const ecol=e=>e.cc||(e.slot&&!e.L?'var(--k-gray)':col(e.ic));
 const H0=7,H1=24;
-const tkInfo=e=>{if(e.slot&&e.L&&e.L.tk&&e.L.tk!=='F')return{tk:e.L.tk,k:'tk:'+e.slot.id+':'+e.slot.o.indexOf(e.L)};if(e.fx&&e.fx.tk)return{tk:e.fx.tk,k:'tk:f'+e.key};return null};
-function blk(e){const c=ecol(e),und=e.slot&&!e.L,ti=tkInfo(e),tb=ti?`<span class="tkb${S.done[ti.k]?' ok':''}">${S.done[ti.k]?'已訂':ti.tk==='T'?'買飛':'訂位'}</span>`:'';
+const tkInfo=e=>{if(e.slot&&e.L&&e.L.tk&&e.L.tk!=='F'){const i=e.slot.o.indexOf(e.L);return{tk:e.L.tk,k:'tk:'+e.slot.id+':'+i,bk:'v:'+e.slot.id+':'+i}}if(e.fx&&e.fx.tk&&e.fx.tk!=='F')return{tk:e.fx.tk,k:'tk:f'+e.key,bk:'f:'+e.key};return null};
+const tkB=ti=>ti&&(S.bought[ti.bk]||S.done[ti.k]);
+function blk(e){const c=ecol(e),und=e.slot&&!e.L,ti=tkInfo(e),bb=tkB(ti),tb=ti?`<span class="tkb${bb?' ok':''}">${bb?(ti.tk==='T'?'✓ 已買':'✓ 已訂')+(bb.n?' '+bb.n:''):ti.tk==='T'?'買飛':'訂位'}</span>`:'';
  const top=`calc(${e.a-H0} * var(--H))`,ht=`calc(${e.b-e.a} * var(--H) - 2px)`,w=100/e.n;
- return `<button class="blk${und?' und':''}${dim(e)?' dim':''}" data-ev="${e.key}" style="top:${top};height:${ht};padding-right:${ti?46:7}px;left:calc(${e.l*w}% + 3px);right:auto;width:calc(${w}% - 6px);background:color-mix(in srgb,${c} 16%,var(--bg));color:color-mix(in srgb,${c} 75%,var(--ink));box-shadow:inset 3px 0 0 ${c}">${tb}<span class="tm">${rng(e.a,e.b)}</span><b>${esc(e.ttl)}</b>${e.b-e.a>=1.4?`<span style="opacity:.8">${esc(e.sub)}</span>`:''}${e.vot.length?`<span class="vd">${e.vot.filter(k=>P[k]).map(k=>`<i style="background:${P[k].c}"></i>`).join('')}</span>`:''}<span class="rz" aria-hidden="true"></span></button>`}
+ return `<button class="blk${und?' und':''}${dim(e)?' dim':''}" data-ev="${e.key}" style="top:${top};height:${ht};padding-right:${ti?(bb?64:46):7}px;left:calc(${e.l*w}% + 3px);right:auto;width:calc(${w}% - 6px);background:color-mix(in srgb,${c} 16%,var(--bg));color:color-mix(in srgb,${c} 75%,var(--ink));box-shadow:inset 3px 0 0 ${c}">${tb}<span class="tm">${rng(e.a,e.b)}</span><b>${esc(e.ttl)}</b>${e.b-e.a>=1.4?`<span style="opacity:.8">${esc(e.sub)}</span>`:''}${e.vot.length?`<span class="vd">${e.vot.filter(k=>P[k]).map(k=>`<i style="background:${P[k].c}"></i>`).join('')}</span>`:''}<span class="rz" aria-hidden="true"></span></button>`}
 function grid(idx){
  const t=today(),n=idx.length;
  let h=`<div class="cal" style="--n:${n}"><div class="ch"><div></div>${idx.map(i=>{const d=DAYS[i],isT=t.y===2026&&t.mo===11&&t.d===d.dd;return `<div class="${isT?'today':''}"><small>星期${d.wd}</small><b>${d.dd}</b><span class="tag">${d.tt}</span></div>`}).join('')}</div>`;
