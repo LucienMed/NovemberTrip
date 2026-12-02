@@ -398,12 +398,13 @@ const DAYS=[
   {n:'Airbnb 自己煮',d:'買定材料，輕鬆過節',w:'gm',e:0,ic:'bbq'},
   {n:'食完去睇聖誕燈飾',d:'市中心、Myer 櫥窗',w:'gm',e:1,ic:'lights',m:'Bourke Street Mall Melbourne'}]}]},
 {dd:25,wd:'五',tt:'聖誕・飛悉尼',leg:'syd',ppl:'gm',ev:[],items:[
- {a:10,b:13,f:'飛悉尼',x:'航班未定；聖誕節大部分商店休息，機票要早訂',ic:'plane'},
+ {a:11+10/60,b:12+35/60,f:'飛悉尼（已訂）',x:'墨爾本機場 T4 11:10 起飛，12:35 到悉尼機場 T2。由機場去 Burwood 坐 Uber 大約 30 至 40 分鐘；15:00 先 check-in，行李可以先帶住食個午餐',ic:'plane'},
  {a:15,b:16,f:'悉尼 Airbnb check-in（Burwood）',x:'1-3 Elizabeth Street, Burwood NSW 2134；15:00 後 check-in。Burwood 有唐人街，食中菜好方便；去市中心坐火車',ic:'rest',m:'1-3 Elizabeth Street, Burwood NSW 2134'},
  {a:17,b:21,id:'s25n',q:'聖誕夜？',o:[
   {n:'預訂聖誕晚餐',d:'聖誕節好多餐廳要預訂',w:'gm',e:1,ic:'bowl'},
   {n:'Circular Quay 夜景',d:'歌劇院同海港大橋，免費',w:'gm',e:1,ic:'city',m:'Circular Quay Sydney'},
-  {n:'Bondi 海灘散步',d:'悉尼人聖誕好鍾意去海灘',w:'g',e:1,ic:'beach',m:'Bondi Beach'}]}]},
+  {n:'Bondi 海灘散步',d:'悉尼人聖誕好鍾意去海灘',w:'g',e:1,ic:'beach',m:'Bondi Beach'}]},
+ {a:9,b:10.25,f:'退房，去墨爾本機場',x:'Rose Lane 退房，坐 Uber 或者 SkyBus 去機場 T4；聖誕節車少，預早叫車，起飛前 1.5 小時到',ic:'car'}]},
 {dd:26,wd:'六',tt:'Boxing Day',leg:'syd',ppl:'gm',ev:[4],items:[
  {a:8,b:12,id:'s26a',q:'Boxing Day 上午？',o:[
   {n:'Boxing Day 大減價',d:'市中心 Pitt Street Mall、QVB；或者就近行 Westfield Burwood',w:'m',e:1,ic:'bag',m:'Pitt Street Mall Sydney'},
@@ -415,14 +416,15 @@ const DAYS=[
   {n:'唔睇，繼續行街',d:'減價繼續',w:'m',e:1,ic:'bag'}]},
  {a:18,b:21,id:'s26n',q:'Boxing Day 晚上？',o:[
   {n:'晚飯（自由）',d:'Boxing Day 部分餐廳要預訂',w:'gm',e:0,ic:'bowl'},
-  {n:'歌劇院：Great Opera Hits',d:'注意：26 號冇場，只有 24、27、28 號；27 號返香港，要睇場次同航班夾唔夾',w:'gm',e:0,ic:'city',u:'https://www.klook.com/en-US/activity/7706-great-opera-hits-at-sydney-opera-house-sydney/',m:'Sydney Opera House'}]}]},
-{dd:27,wd:'日',tt:'返香港',leg:'syd',ppl:'gm',ev:[],items:[
- {a:9,b:12,id:'s27a',q:'最後半日？',o:[
+  {n:'歌劇院：Great Opera Hits',d:'26 號冇場，只有 24、27、28 號。27 號夜晚 10 點先飛，如果 27 號有日場或者早場就夾得到，要睇場次；完場之後去機場要預 1.5 小時',w:'gm',e:0,ic:'city',u:'https://www.klook.com/en-US/activity/7706-great-opera-hits-at-sydney-opera-house-sydney/',m:'Sydney Opera House'}]}]},
+{dd:27,wd:'日',tt:'飛返 Brisbane',leg:'syd',ppl:'gm',ev:[],items:[
+ {a:10.5,b:17,id:'s27a',q:'最後一日？',o:[
   {n:'坐渡輪去 Manly',d:'由 Circular Quay 出發，順便睇海港',w:'gm',e:1,ic:'boat',m:'Manly Wharf'},
   {n:'歌劇院、皇家植物園散步',d:'免費，輕鬆',w:'gm',e:0,ic:'city',m:'Sydney Opera House'},
   {n:'執行李，休息',d:'慢慢嚟',w:'m',e:0,ic:'rest'}]},
- {a:15,b:18,f:'飛返香港',x:'航班未定',ic:'plane'},
- {a:9.25,b:10,f:'10:00 前退房',x:'Burwood Airbnb 10:00 前 check-out，行李可以先帶住或者搵地方寄存',ic:'rest',m:'1-3 Elizabeth Street, Burwood NSW 2134'}]}
+ {a:22,b:22.5,f:'飛返 Brisbane（已訂）',x:'悉尼機場 T2 22:00 起飛，22:30 到 Brisbane 機場 D（昆士蘭冇夏令時間，所以睇落好似得半個鐘，其實飛 1.5 小時）。返香港嘅航班另外確認',ic:'plane'},
+ {a:9.25,b:10,f:'10:00 前退房',x:'Burwood Airbnb 10:00 前 check-out，行李可以先帶住或者搵地方寄存',ic:'rest',m:'1-3 Elizabeth Street, Burwood NSW 2134'},
+ {a:19.5,b:21,f:'去悉尼機場',x:'坐 Uber 或者火車去機場 T2；國內線起飛前大約 1 個鐘到',ic:'car'}]}
 
 ];
 const EVS=[
@@ -469,7 +471,7 @@ const PLAY=[
 ];
 let foodC='全部',foodCity='all';
 const TIPS=[['19號冇寄艙行李','VA332 張票唔包寄艙行李，手提每人 1 件 8 公斤；行李多就要另外加購。改期要起飛前 72 小時或之前，每人 HKD 620。'],['姑姐嘅螢火蟲','黃金海岸夜遊團睇嘅主要係藍光蟲，12月至3月最好睇，夏天亦有機會見到真螢火蟲；記得著行山鞋、帶薄外套。'],['墨爾本住市中心','Airbnb 喺 Rose Lane（CBD），市中心大部分地方屬免費電車區，行街好方便。'],['墨爾本天氣多變','12月可以一日熱一日涼，帶薄外套。'],['聖誕前後','24號好多商店早關，25號大部分商店休息，飯局要預早訂。'],['15號最攰','一來一回 St Lucia，夜晚仲要揸返黃金海岸；媽咪可以車上瞓。'],['爸爸嘅賭場','The Star Gold Coast 12月照常開，同 Pacific Fair 喺對面馬路。'],['落水放上午','夏天下午通常風大啲；12月放暑假，揀定就要訂。'],['18號睇航班揀動物園','黃金海岸機場上機揀 Currumbin；Brisbane 上機揀 Lone Pine。'],['澳洲太陽好猛','SPF50+、帽、多飲水；只喺紅黃旗之間游水。']];
-const BOOK=[['car','租車','已喺 Brisbane 租好'],['water','17號浮潛團、水上電單車','已買：浮潛 5 位、電單車 3 部；兩間都要預先打電話確認'],['dinner15','15號中華街晚飯訂枱','Leo 負責'],['yumcha','17號飲茶訂位',''],['glow','16號 Natural Bridge 螢火蟲團','已買 2 張：姑姐、媽咪'],['zoo','18號動物園門票','網上買快啲入場'],['flight','爸爸哥哥回程航班','確認機場同時間'],['mel','墨爾本 Airbnb（19–25）','Rose Lane, Melbourne CBD'],['syd','悉尼 Airbnb（25–27）','Burwood，1-3 Elizabeth St'],['dom','機票：25號飛悉尼、27號返香港','19號 VA332 已出票'],['meltour','墨爾本一日團','20、22號'],['vivi','同 Vivi 約見面日子','墨爾本，21 或 23 號比較得閒'],['xmasd','平安夜、聖誕晚餐訂位','24、25號'],['hobart','26號帆船賽遊船','如果揀咗'],['opera','悉尼歌劇院 Great Opera Hits','如果揀咗'],['jetb','Jet boat 加滑翔傘','如果揀咗']];
+const BOOK=[['car','租車','已喺 Brisbane 租好'],['water','17號浮潛團、水上電單車','已買：浮潛 5 位、電單車 3 部；兩間都要預先打電話確認'],['dinner15','15號中華街晚飯訂枱','Leo 負責'],['yumcha','17號飲茶訂位',''],['glow','16號 Natural Bridge 螢火蟲團','已買 2 張：姑姐、媽咪'],['zoo','18號動物園門票','網上買快啲入場'],['flight','爸爸哥哥回程航班','確認機場同時間'],['mel','墨爾本 Airbnb（19–25）','Rose Lane, Melbourne CBD'],['syd','悉尼 Airbnb（25–27）','Burwood，1-3 Elizabeth St'],['dom','機票：25號飛悉尼、27號飛返 Brisbane','已訂：25號 11:10 墨爾本 T4、27號 22:00 悉尼 T2；返香港航班另外確認'],['meltour','墨爾本一日團','20、22號'],['vivi','同 Vivi 約見面日子','墨爾本，21 或 23 號比較得閒'],['xmasd','平安夜、聖誕晚餐訂位','24、25號'],['hobart','26號帆船賽遊船','如果揀咗'],['opera','悉尼歌劇院 Great Opera Hits','如果揀咗'],['jetb','Jet boat 加滑翔傘','如果揀咗']];
 const PACK=[['sun','防曬 SPF50+'],['hat','帽、太陽眼鏡'],['swim','泳衣、拖鞋、毛巾'],['lic','駕駛執照（揸車、租船身份證明）'],['sea','暈浪丸'],['suit','畢業禮靚衫'],['jac','薄外套（冷氣同墨爾本會凍）'],['plug','澳洲插頭轉換器']];
 const PRE=['16號落雨點算？','媽咪攰，想搵啲 chill 嘢做','爸爸想食好嘢中菜','有咩全家都啱玩？','墨爾本同悉尼應該點分日子？'];
 const $=id=>document.getElementById(id);
