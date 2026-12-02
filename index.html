@@ -416,12 +416,13 @@ const DAYS=[
   {n:'唔睇，繼續行街',d:'減價繼續',w:'m',e:1,ic:'bag'}]},
  {a:18,b:21,id:'s26n',q:'Boxing Day 晚上？',o:[
   {n:'晚飯（自由）',d:'Boxing Day 部分餐廳要預訂',w:'gm',e:0,ic:'bowl'},
-  {n:'歌劇院：Great Opera Hits',d:'26 號冇場，只有 24、27、28 號。27 號夜晚 10 點先飛，如果 27 號有日場或者早場就夾得到，要睇場次；完場之後去機場要預 1.5 小時',w:'gm',e:0,ic:'city',u:'https://www.klook.com/en-US/activity/7706-great-opera-hits-at-sydney-opera-house-sydney/',m:'Sydney Opera House'}]}]},
+  {n:'歌劇院：Great Opera Hits',d:'26 號冇場。27 號有 2pm 同 5pm 場，已經放咗喺 27 號「最後一日」嘅選項度',w:'gm',e:0,ic:'city',u:'https://www.klook.com/en-US/activity/7706-great-opera-hits-at-sydney-opera-house-sydney/',m:'Sydney Opera House'}]}]},
 {dd:27,wd:'日',tt:'飛返 Brisbane',leg:'syd',ppl:'gm',ev:[],items:[
  {a:10.5,b:17,id:'s27a',q:'最後一日？',o:[
   {n:'坐渡輪去 Manly',d:'由 Circular Quay 出發，順便睇海港',w:'gm',e:1,ic:'boat',m:'Manly Wharf'},
   {n:'歌劇院、皇家植物園散步',d:'免費，輕鬆',w:'gm',e:0,ic:'city',m:'Sydney Opera House'},
-  {n:'執行李，休息',d:'慢慢嚟',w:'m',e:0,ic:'rest'}]},
+  {n:'執行李，休息',d:'慢慢嚟',w:'m',e:0,ic:'rest'},
+  {n:'歌劇院 Great Opera Hits（2pm 場）',d:'27 號有 2pm 同 5pm 兩場，大約 90 分鐘連中場休息，有中文字幕。建議 2pm 場，3:30 完場仲可以喺海港行下先去機場；5pm 場 6:30 完都趕得切，但冇咁鬆動',w:'gm',e:0,ic:'city',u:'https://www.sydneyoperahouse.com/opera-australia/2026-season/great-opera-hits-2026',m:'Sydney Opera House'}]},
  {a:22,b:22.5,f:'飛返 Brisbane（已訂）',x:'悉尼機場 T2 22:00 起飛，22:30 到 Brisbane 機場 D（昆士蘭冇夏令時間，所以睇落好似得半個鐘，其實飛 1.5 小時）。返香港嘅航班另外確認',ic:'plane'},
  {a:9.25,b:10,f:'10:00 前退房',x:'Burwood Airbnb 10:00 前 check-out，行李可以先帶住或者搵地方寄存',ic:'rest',m:'1-3 Elizabeth Street, Burwood NSW 2134'},
  {a:19.5,b:21,f:'去悉尼機場',x:'坐 Uber 或者火車去機場 T2；國內線起飛前大約 1 個鐘到',ic:'car'}]}
@@ -436,7 +437,7 @@ const EVS=[
 DAYS.forEach(d=>{d.leg=d.leg||'gc';d.ppl=d.ppl||'gmdb'});
 const LEGS=[{k:'gc',n:'黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
 const SLOTS=[];DAYS.forEach(d=>d.items.forEach(i=>{if(i.id){i.ppl=d.ppl;SLOTS.push(i)}}));
-const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F'}};
+const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
 SLOTS.forEach(sl=>Object.entries(TK[sl.id]||{}).forEach(([i,v])=>sl.o[i].tk=v));
 DAYS[1].items[2].tk='B';
 const TKL={T:'要買飛',B:'要訂位',F:'免費／唔使訂'};
