@@ -6,245 +6,377 @@
 <title>7月中國行 路線投票</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: friendly group-chat planner, confident, warm
-   IDEA: a railway route board, each option is a coloured line across China
-   PICTURE: a big map of the five routes plotted from real city coordinates
-   COLOUR and TYPE: white paper, deep ink, one strong colour per route; Noto Sans TC 900 titles
-   LAYOUT: map first, then route cards with day lists and vote buttons, live tally, notes */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mut:light-dark(#5d6670,#a2abb4);--line:light-dark(#e3e6ea,#2a2f35);--card:light-dark(#f6f7f9,#1b1f24);--acc:#d7263d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}
-.lead{color:var(--mut);margin:8px 0 0;max-width:68ch}
-button,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer;font-weight:700}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
-input,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;width:100%}
-.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
 <script src="../config.js"></script>
+<style>
+/* VOICE: a friend's well-researched trip pitch, clear and lively
+   IDEA: a railway network board, every route is a coloured line you can ride
+   PICTURE: the route map up top, then a photo strip per route
+   COLOUR and TYPE: white paper and deep ink, one bold colour per route; Noto Sans TC 900 titles
+   LAYOUT: hero map, sticky route switcher, compare table, one route at a time in detail, vote board */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--ink:light-dark(#14171b,#eef0f2);--mut:light-dark(#5b6470,#a3acb6);--line:light-dark(#e4e7eb,#2a2f36);--card:light-dark(#f5f6f8,#1a1e23);--rc:#0f8b8d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,38px);font-weight:900}
+.lead{color:var(--mut);margin:8px 0 0;max-width:70ch}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer;font-weight:700;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
+input{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;width:100%}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr);gap:clamp(20px,3vw,40px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:900}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.facts span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
-.map{min-height:clamp(280px,40vw,460px);background:var(--card);border-radius:18px}
-.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px;font-weight:700}
-.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.map{min-height:clamp(280px,38vw,460px);background:var(--card);border-radius:22px}
+.mapcap{margin:10px 4px 0;font-size:15px}.mapcap small{color:var(--mut)}
+.leader{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--card);font-weight:700}
+.leader small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
 </style>
 <header class="band"><div class="wrap hero">
   <div>
-    <h1>7月中國行，10日揀邊條路線？</h1>
-    <p class="lead">五條避暑或者食好嘢嘅路線，每條都排好咗 10 日。睇完撳「我最想去」揀一個首選，再撳「都可以」剔埋你接受嘅，結果即時更新。</p>
-    <div class="facts"><span>2027年7月</span><span>10日</span><span>由 Brisbane 出發</span><span>有人唔食羊</span></div>
+    <h1>7月中國行，10日揀邊條線？</h1>
+    <p class="lead">五條避暑或者食好嘢嘅 10 日路線，參考咗網上攻略同小紅書最多人行嘅玩法。睇完每條線詳情，喺最底撳你個名投票。</p>
+    <div class="chips"><span>2027年7月</span><span>10日9晚</span><span>8個人</span><span>由 Brisbane 出發</span><span>有人唔食羊</span></div>
+    <div class="leader" id="leader">投票結果載入緊…</div>
   </div>
-  <div>
-    <div class="fig map" id="mapbox"><svg id="map" role="img" aria-label="五條路線喺中國地圖上嘅位置"></svg></div>
-    <div class="legend" id="legend"></div>
-  </div>
+  <div><div class="fig map" id="mapbox"><svg id="map" role="img" aria-label="五條路線喺中國地圖上嘅位置"></svg></div><p class="mapcap" id="mapcap"></p></div>
 </div></header>
 
 <style>
-.tally{display:grid;gap:10px;margin-top:18px}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center}
-.row b{font-size:15px}.bar{height:26px;background:var(--card);border-radius:8px;overflow:hidden;display:flex}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);white-space:nowrap}
+.nav a i{width:10px;height:10px;border-radius:50%}
+.nav a[aria-current=true]{color:#fff;border-color:transparent}
+</style>
+<nav class="nav" aria-label="路線"><div class="wrap" id="nav"></div></nav>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--mut);font-weight:500}
+.cmp td:first-child{font-weight:900;white-space:nowrap}.cmp td:first-child i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.cmp .num{white-space:nowrap}
+@media(max-width:720px){.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px;font-weight:400}.stack td:first-child{padding-inline-start:0;font-size:18px}.stack td:first-child::before{display:none}}
+</style>
+<section class="band" id="compare"><div class="wrap">
+  <h2>五條線一眼比較</h2>
+  <p class="lead">預算係網上攻略嘅估算，每人人民幣，唔計 Brisbane 來回機票，8 個人包車同住宿可以夾平啲。</p>
+  <table class="cmp stack"><thead><tr><th>路線</th><th>天氣</th><th>節奏</th><th>海拔</th><th>每人預算</th><th>唔食羊</th><th>最大賣點</th></tr></thead><tbody id="cmp"></tbody></table>
+</div></section>
+
+<style>
+.rd{border-radius:24px;overflow:hidden;border:1.5px solid var(--line)}
+.rtop{background:var(--rc);color:#fff;padding:clamp(20px,3vw,34px)}
+.rtop h2{font-size:clamp(30px,4vw,46px)}.rtop p{margin:10px 0 0;max-width:62ch;font-size:17px;opacity:.95}
+.rtop .chips span{background:rgba(255,255,255,.18);color:#fff}
+.photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,32%);gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--card)}
+.photos figure{margin:0;position:relative;aspect-ratio:4/3;scroll-snap-align:start;background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 40%,#000))}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;font-weight:700;padding:3px 10px;border-radius:8px}
+.photos a.cr{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;text-decoration:none}
+.pnav{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px 0}
+.pnav button{min-height:40px;padding:0 14px}
+.rbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(18px,3vw,32px)}
+@media(max-width:860px){.rbody{grid-template-columns:1fr}.photos{grid-auto-columns:minmax(78%,1fr)}}
+</style>
+<section class="band" id="detail" style="padding-top:0"><div class="wrap">
+  <div class="rd" id="rd"></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--rc);opacity:.3}
+.tl details{position:relative;padding-left:58px;margin-bottom:10px}
+.tl summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:14px;background:var(--card)}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary b{font-size:17px}.tl summary small{color:var(--mut);font-size:14px}
+.tl .dn{position:absolute;left:4px;top:6px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:4px solid var(--rc);font-weight:900;font-size:15px}
+.tl details[open] summary{background:color-mix(in srgb,var(--rc) 14%,var(--bg))}
+.tl .more{padding:10px 14px 4px;display:grid;gap:8px}
+.tl .more p{margin:0}.tl .more p b{display:inline-block;min-width:3.2em;color:var(--rc)}
+.tl .tip{font-size:14px;background:color-mix(in srgb,#ffb400 16%,var(--bg));border-radius:10px;padding:8px 12px}
+.tlbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.tlbar h3{font-size:22px;font-weight:900}
+</style>
+
+<style>
+.side{display:flex;flex-direction:column;gap:18px}
+.box{background:var(--card);border-radius:18px;padding:16px 18px}
+.box h4{font-size:16px;margin-bottom:8px}.box p,.box li{font-size:15px;margin:0}
+.box ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.meter{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.dots{display:flex;gap:5px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px;font-weight:500}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vote button[aria-pressed=true]{background:var(--rc);color:#fff;border-color:transparent}
+.vhint{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+
+<style>
+.vb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:20px}
+@media(max-width:860px){.vb{grid-template-columns:1fr}}
+.me{display:flex;flex-wrap:wrap;gap:8px}.me button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{margin-top:10px;font-size:14px;color:var(--mut)}
+.tally{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.row b{font-size:15px}.bar{height:28px;background:var(--card);border-radius:9px;overflow:hidden;display:flex}
 .bar span{display:block;height:100%;transition:width .5s}.bar .ok{opacity:.35}
 .row em{font-style:normal;font-size:14px;color:var(--mut);text-align:right;white-space:nowrap}
 .who{font-size:13px;color:var(--mut);grid-column:2/-1;margin-top:-6px}
-.me{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.me button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wait{font-size:14px;color:var(--mut);margin-top:12px}
-.status{margin-top:10px;font-size:14px;color:var(--mut)}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2 id="leadline">投票結果</h2>
-  <p class="lead">先撳你個名（用另一部機都係撳返同一個名）。實色係首選，淺色係「都可以」。首選計 2 分，都可以計 1 分。</p>
-  <div class="me" id="me" role="group" aria-label="你係邊個"></div>
-  <div class="status" id="status">連接緊投票系統…</div>
-  <div class="tally" id="tally"></div>
-  <div class="wait" id="wait"></div>
-</div></section>
-
-<style>
-.routes{display:grid;gap:22px;margin-top:22px}
-.route{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
-.rhead{padding:18px 20px;color:#fff}.rhead h3{font-size:clamp(22px,2.6vw,28px);font-weight:900}
-.rhead p{margin:6px 0 0;opacity:.92}
-.photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--card)}
-.photos figure{margin:0;position:relative;aspect-ratio:4/3;scroll-snap-align:start;background:var(--line)}
-.photos img{width:100%;height:100%;object-fit:cover;display:block}
-.photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
-.photos a.cr{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:1px 6px;border-radius:5px;text-decoration:none}
-.rbody{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0}
-.days{list-style:none;margin:0;padding:14px 20px 18px}
-.days li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.days li:last-child{border:0}.days b{font-weight:900;white-space:nowrap}
-.side{background:var(--card);padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
-.meter{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
-.dots{display:flex;gap:4px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}
-.side h4{margin:0 0 4px;font-size:15px}.side p{margin:0;font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:6px}.links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px;font-weight:500}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.acts button[aria-pressed=true]{color:#fff;border-color:transparent}
-@media(max-width:760px){.rbody{grid-template-columns:1fr}}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>五條路線</h2>
-  <p class="lead">車程同天氣係大概數字，景點門票（例如莫高窟、玉龍雪山）好多要網上預約，出發前要再 check 官方資料。</p>
-  <div class="routes" id="routes"></div>
-</div></section>
-
-<style>
-.notes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.wait{font-size:14px;color:var(--mut);margin-top:12px}
+.notes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .notes li{background:var(--card);border-radius:12px;padding:10px 14px}.notes small{color:var(--mut);display:block}
-.nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:16px;max-width:680px}
-.tips{columns:2 320px;gap:28px;padding-left:1.2em;margin:14px 0 0}.tips li{margin-bottom:8px;break-inside:avoid}
+.nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+</style>
+<section class="band" id="vote" style="background:var(--card)"><div class="wrap">
+  <h2>投票</h2>
+  <p class="lead">先撳你個名（用第二部機都係撳返同一個名）。每人揀一個「首選」計 2 分，「都可以」每條計 1 分，可以揀幾條。喺上面每條路線度都撳得。</p>
+  <div class="vb">
+    <div>
+      <h3 style="font-size:18px;margin-bottom:10px">你係邊個？</h3>
+      <div class="me" id="me" role="group" aria-label="你係邊個"></div>
+      <div class="status" id="status">連接緊投票系統…</div>
+      <h3 style="font-size:18px;margin:22px 0 10px">快速投票</h3>
+      <div id="quick" style="display:grid;gap:8px"></div>
+    </div>
+    <div>
+      <h3 style="font-size:18px;margin-bottom:10px">而家結果</h3>
+      <div class="tally" id="tally"></div>
+      <div class="wait" id="wait"></div>
+      <h3 style="font-size:18px;margin:22px 0 0">留言</h3>
+      <form class="nf" id="nf"><input id="nt" maxlength="200" placeholder="例如：想加多日喺成都食嘢" aria-label="留言"><button type="submit">貼出</button></form>
+      <ul class="notes" id="notes"></ul>
+      <p style="margin-top:16px"><button id="copy" type="button">複製結果去 WhatsApp</button> <span class="status" id="copyst"></span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tips{columns:2 340px;gap:32px;padding-left:1.2em;margin:16px 0 0}.tips li{margin-bottom:10px;break-inside:avoid}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.src a{font-size:14px;color:inherit}
 footer{color:var(--mut);font-size:13px}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>留言</h2>
-  <p class="lead">有其他地方想加、想改日數，或者有咩唔食，寫喺度。每人一段，再寫會蓋過舊嗰段。</p>
-  <form class="nf" id="nf"><input id="nt" maxlength="200" placeholder="例如：長白山溫泉一定要去！" aria-label="留言"><button type="submit">貼出</button></form>
-  <ul class="notes" id="notes"></ul>
-  <p style="margin-top:18px"><button id="copy" type="button">複製結果去 WhatsApp</button> <span class="status" id="copyst"></span></p>
-
-  <h2 style="margin-top:36px">出發前要知</h2>
+<section class="band"><div class="wrap">
+  <h2>出發前要知</h2>
   <ul class="tips">
-    <li>澳洲護照而家可以免簽入境最多 30 日，官方公布到 2026年底，有報道話延到 2028年底，訂機票前再上中國領事館網站 check。</li>
-    <li>由 Brisbane 一般經香港或者廣州轉機，再轉內陸機去昆明、成都、哈爾濱、烏魯木齊或者西寧。</li>
-    <li>7月係暑假旺季，機票、酒店同熱門景點門票最好提早 2 至 3 個月訂。</li>
-    <li>出發前裝好支付寶或微信支付（可以綁外國信用卡）、高德地圖同 VPN。</li>
-    <li>新疆同青甘地方大，最穩陣係包車連司機；雲南、川渝、東北用高鐵已經好方便。</li>
-    <li>唔食羊：喺西北同新疆落單前講「不要羊肉」，手抓飯、烤包子、羊肉串多數係羊。</li>
+    <li><b>簽證：</b>澳洲護照而家免簽入境最多 30 日，官方公布到 2026年底，有報道話延到 2028年底，訂機票前再上中國領事館網站 check。</li>
+    <li><b>機票：</b>由 Brisbane 一般經香港或者廣州轉機，再轉內陸機去昆明、成都、哈爾濱、烏魯木齊或者西寧。</li>
+    <li><b>8 個人包車：</b>新疆同青甘一定要包車，8 個人要一架 9 座車或者兩架七座車，司機通常包講解，搵有評價嘅司機。</li>
+    <li><b>預約：</b>7月係暑假旺季，莫高窟、玉龍雪山大索道、九寨溝、長白山、那拉提全部要實名網上預約，外國護照預約時證件類型揀「護照」。</li>
+    <li><b>App：</b>出發前裝好支付寶或微信支付（綁外國信用卡）、高德地圖、12306（買高鐵票）同 VPN。</li>
+    <li><b>高反：</b>香格里拉、黃龍、青海段海拔 3000 米以上，第一晚唔好沖涼太耐、唔好飲酒、行慢啲，頭痛得好犀利就要落低海拔。</li>
+    <li><b>唔食羊：</b>落單講「不要羊肉」。新疆同西北嘅手抓飯、烤包子、肉串多數係羊，可以揀大盤雞、牛肉麵、椒麻雞。</li>
+    <li><b>天氣：</b>西部雨季同山區下晝成日有雷雨，戶外嘢盡量排朝早；高原紫外線好勁，帽、太陽眼鏡、防曬一定要帶。</li>
   </ul>
+  <p class="lead" style="margin-top:18px">資料參考咗網上旅遊攻略同遊記（新浪旅遊、攜程遊記、網易），票價同規定每年都會變，訂之前要再睇官方小程序或者公眾號。</p>
 </div></section>
-<footer class="band" style="padding-top:0"><div class="wrap">路線同建議由 Claude 整理，只供參考。相片來自 Wikipedia 同 Wikimedia Commons，撳相角落嘅「© Wikimedia」睇作者同授權。你個名同投票會顯示俾有 link 嘅人睇，唔好公開 post 條 link。</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap">路線由 Claude 整理，只供參考。相片來自 Wikipedia 同 Wikimedia Commons，撳相角落嘅「© Wikimedia」睇作者同授權。你個名同投票會顯示俾有 link 嘅人睇，唔好公開 post 條 link。</div></footer>
 
 <script>
 {
 const R=[
-{id:'yn',n:'雲南經典',c:'#0f8b8d',tag:'涼爽、古城、菌子火鍋',temp:'約 15–25°C，雨季，下晝成日落雨',
- m:{涼爽:5,輕鬆:3,風景:4,食:5,唔食羊友好:5},cost:'$$',
- good:'7月係野生菌季，菌子火鍋當造。高鐵連住昆明、大理、麗江，唔使包車。',bad:'雨季濕滑；香格里拉海拔約 3300 米；菌子一定要喺正規餐廳食、煮夠時間。',
+{id:'yn',n:'雲南經典',c:'#0f8b8d',tag:'涼爽古城、雪山、菌子火鍋',one:'由昆明慢慢行上香格里拉，每日海拔升少少唔易高反。7月係野生菌季，大理麗江食菌子火鍋最正，城市之間有高鐵，唔使日日坐長途車。',
+ temp:'15–25°C，雨季',pace:'中',alt:'最高約 3300 米（雪山約 4500 米）',cost:'¥3000–4500',lamb:'好友好',sell:'菌子火鍋、洱海、玉龍雪山',
+ m:{涼爽:5,輕鬆:3,風景:4,食:5,唔食羊:5},
+ good:['高鐵連住昆明、大理、麗江，交通最方便','7月菌子當造，食物選擇多','古城、雪山、藏區風情一程有齊'],
+ bad:['7月雨季，下晝成日落雨','香格里拉海拔約 3300 米','古城商業化，買嘢要格價'],
+ book:['玉龍雪山大索道：「丽江旅游集团」小程序，盡早搶','高鐵票：12306 App','麗江去香格里拉包車','普達措國家公園門票'],
  city:[[102.7,25.0,'昆明'],[100.2,25.6,'大理'],[100.2,26.9,'麗江'],[99.7,27.8,'香格里拉']],
- d:['抵達昆明，翠湖、官渡古鎮，食過橋米線','高鐵去大理（約 2 小時），大理古城、人民路','洱海環湖：雙廊、喜洲古鎮，食喜洲粑粑','蒼山索道、崇聖寺三塔，夜晚菌子火鍋','高鐵去麗江，束河古鎮、麗江古城夜景','玉龍雪山、藍月谷（要提早買票）','去香格里拉（車程約 3 小時），獨克宗古城','普達措國家公園、松贊林寺','返昆明，斗南花市，食汽鍋雞','返程']},
-{id:'cy',n:'川渝火鍋',c:'#d7263d',tag:'火鍋、熊貓、山城夜景',temp:'成渝約 30–38°C，九寨溝約 15–25°C',
- m:{涼爽:2,輕鬆:4,風景:4,食:5,唔食羊友好:5},cost:'$',
- good:'食嘢天堂，最平又最方便，城市行程輕鬆，九寨溝夠涼又靚。',bad:'7月成都重慶好熱，戶外嘢要排早上；九寨溝來回要飛或者長途車。',
+ d:[
+ {t:'抵達昆明',s:'輕鬆適應',go:'落機搭車入市區（約 30 分鐘），行翠湖公園同昆明老街，唔好排太多嘢。',eat:'過橋米線、汽鍋雞',tip:'昆明海拔約 1900 米，第一日早啲瞓。'},
+ {t:'昆明 → 大理',s:'高鐵約 2 小時',go:'下晝入住大理古城，行人民路同復興路，夜晚有街頭音樂同手作小店。',eat:'乳扇、烤餌塊',tip:'住古城方便行街，住洱海邊景靚啲。'},
+ {t:'洱海西岸騎車',s:'洱海生態廊道、喜洲',go:'租電單車或者包車行洱海生態廊道，龍龕碼頭至磻溪 S 彎最出片。下晝去喜洲古鎮睇白族民居同大片稻田。',eat:'喜洲粑粑、酸辣魚',tip:'7月下晝成日落雨，騎車排朝早。'},
+ {t:'蒼山 + 雙廊',s:'索道上山、海景日落',go:'搭蒼山洗馬潭索道上山睇雲海同高山湖，下晝去洱海東岸雙廊古鎮，搵間海景 cafe 等日落。',eat:'菌子火鍋',tip:'菌子要揀大間正規餐廳，煮夠時間先食，唔好自己亂採。'},
+ {t:'大理 → 麗江',s:'高鐵約 1.5 小時',go:'入住後行束河古鎮，比大研古城清靜好多；夜晚去大研古城四方街睇燈籠夜景。',eat:'臘排骨火鍋、雞豆涼粉',tip:'古城買銀器、扎染要格價。'},
+ {t:'玉龍雪山',s:'冰川公園、藍月谷',go:'搭大索道上冰川公園（約 4500 米），落山去藍月谷睇土耳其藍色湖水，最後去白沙古鎮睇壁畫。',eat:'納西烤魚',tip:'大索道票要提早喺小程序搶；帶厚外套，可以買氧氣樽。'},
+ {t:'麗江 → 香格里拉',s:'包車約 4 小時',go:'順路停虎跳峽睇金沙江衝過峽谷，下晝去獨克宗古城，幾個人一齊推世界最大嘅轉經筒。',eat:'犛牛肉火鍋、酥油茶',tip:'香格里拉約 3300 米，當晚唔好飲酒、唔好沖涼太耐。'},
+ {t:'普達措 + 松贊林寺',s:'高山湖、小布達拉宮',go:'普達措國家公園行木棧道睇高山湖同草甸，下晝去松贊林寺（有「小布達拉宮」之稱）睇金頂。',eat:'青稞餅、藏式石鍋雞',tip:'行慢啲，高原上唔好跑。'},
+ {t:'返昆明',s:'飛機或經麗江搭高鐵',go:'返昆明後去斗南花市，大扎玫瑰幾蚊人仔，晚市最熱鬧。',eat:'最後一餐菌子火鍋',tip:'香格里拉有直飛昆明航班，慳時間。'},
+ {t:'返程',s:'昆明經香港或廣州',go:'執行李、買鮮花餅做手信，飛返 Brisbane。',eat:'鮮花餅',tip:'鮮花餅保質期短，臨走先買。'}]},
+{id:'cy',n:'川渝火鍋',c:'#d7263d',tag:'火鍋、熊貓、九寨溝、山城夜景',one:'最平又最好食嘅一條線。成都睇熊貓、飲茶掏耳，九寨溝夠涼又靚，重慶夜景同輕軌穿樓好有電影感。九綿高速通車之後，成都去九寨溝快咗好多。',
+ temp:'成渝 30–38°C，九寨溝 19–29°C',pace:'輕鬆',alt:'九寨溝 2000–3100 米',cost:'¥3500–5500',lamb:'好友好',sell:'火鍋、熊貓、九寨溝',
+ m:{涼爽:2,輕鬆:4,風景:4,食:5,唔食羊:5},
+ good:['食嘢天堂，消費最平','城市行程輕鬆，夜生活多','九寨溝 7月水量最豐富'],
+ bad:['7月成都重慶好熱，戶外嘢要排朝早','九寨溝旺季人多','山區雨季可能有落石，要跟司機安排'],
+ book:['九寨溝門票 + 觀光車：實名，提早 7–14 日','大熊貓基地門票','武隆天生三橋門票','成都去重慶高鐵（12306）'],
  city:[[104.1,30.7,'成都'],[103.9,33.2,'九寨溝'],[106.5,29.6,'重慶'],[107.8,29.3,'武隆']],
- d:['抵達成都，寬窄巷子、太古里，夜晚火鍋','大熊貓基地（朝早熊貓最精神），人民公園飲茶','都江堰、青城山（高鐵約半個鐘）','去九寨溝（飛機約 1 小時）','九寨溝全日，五花海、珍珠灘','返成都轉高鐵去重慶，洪崖洞夜景','李子壩輕軌穿樓、磁器口、長江索道','武隆一日遊：天生三橋、地縫','山城步道、解放碑，最後一餐重慶火鍋','返程']},
-{id:'db',n:'東北避暑',c:'#1d5fd1',tag:'溫泉、天池、燒肉',temp:'約 15–28°C，最涼爽',
- m:{涼爽:5,輕鬆:3,風景:4,食:4,唔食羊友好:4},cost:'$$',
- good:'長白山有溫泉可以泡，延吉韓式燒牛肉同冷麵好正，日本冇得玩嘅都有。',bad:'天池成日有霧，睇唔睇到靠運氣；城市之間高鐵車程較長。',
+ d:[
+ {t:'抵達成都',s:'太古里、春熙路',go:'放低行李就去太古里同春熙路行街，影大熊貓爬牆。',eat:'第一餐四川火鍋',tip:'怕辣可以叫鴛鴦鍋，講「微辣」都已經好辣。'},
+ {t:'熊貓 + 飲茶',s:'大熊貓基地、人民公園',go:'朝早 7:30 前到大熊貓基地，熊貓食早餐時最精神。下晝去人民公園鶴鳴茶社飲蓋碗茶、試掏耳，夜晚行寬窄巷子。',eat:'串串香、缽缽雞、甜水麵',tip:'熊貓中午會瞓覺，一定要早去。'},
+ {t:'成都 → 九寨溝',s:'包車約 4 小時',go:'經九綿高速入山，住溝口漳扎鎮，夜晚可以睇藏羌歌舞表演。',eat:'藏式石鍋雞、烤犛牛肉',tip:'帶外套，九寨溝夜晚約 19 度。'},
+ {t:'九寨溝全日',s:'五花海、珍珠灘、長海',go:'行 Y 字形路線：先搭觀光車上日則溝（五花海、珍珠灘瀑布），再上則查窪溝睇長海、五彩池，最後喺樹正溝慢慢行落山。',eat:'溝內自助餐或者帶乾糧',tip:'7月紫外線強；一日行到腳軟，著好波鞋。'},
+ {t:'九寨溝 → 成都',s:'包車約 4 小時',go:'朝早可以喺溝口散步，午後返成都，夜晚去九眼橋酒吧街或者錦江邊坐吓。',eat:'冒菜、兔頭（夠膽就試）',tip:'想加黃龍鈣華池就要多住一晚松潘。'},
+ {t:'成都 → 重慶',s:'高鐵約 1 小時',go:'入住解放碑附近，夜晚上千廝門嘉陵江大橋影洪崖洞全景，好似《千與千尋》。',eat:'重慶小麵、豌雜麵',tip:'洪崖洞人多時會封路，要行路上橋。'},
+ {t:'重慶市區',s:'穿樓輕軌、長江索道',go:'去李子壩睇輕軌穿樓，搭長江索道過江，下晝行磁器口古鎮或者山城步道。',eat:'重慶火鍋（牛油鍋底）',tip:'7月重慶好熱，中午入商場或者博物館避暑。'},
+ {t:'武隆一日遊',s:'天生三橋、地縫',go:'包車約 2.5 小時去武隆，睇巨型天然石橋同龍水峽地縫，係《變形金剛 4》取景地。',eat:'武隆羊角豆乾（素）',tip:'峽谷入面涼快，好啱夏天去。'},
+ {t:'重慶自由行',s:'補遺或大足石刻',go:'想睇文化可以去大足石刻（車程約 2 小時），想 chill 就去觀音橋行街、睇南山一棵樹夜景。',eat:'最後一餐火鍋、冰粉',tip:'夜景要晴天先靚。'},
+ {t:'返程',s:'重慶經香港或廣州',go:'買火鍋底料、麻辣牛肉乾做手信，飛返 Brisbane。',eat:'酸辣粉',tip:'火鍋底料記得寄艙。'}]},
+{id:'db',n:'東北避暑',c:'#1d5fd1',tag:'溫泉、天池、延吉燒肉',one:'7月全國最涼爽嘅一條線。長白山有火山溫泉同天池，延吉朝鮮族燒牛肉同冷麵好正，日本冇得泡嘅溫泉喺度補返。',
+ temp:'15–28°C，最涼爽',pace:'中',alt:'天池觀景台約 2670 米（只係上去睇）',cost:'¥4500–7000',lamb:'友好',sell:'溫泉、天池、韓式燒肉',
+ m:{涼爽:5,輕鬆:3,風景:4,食:4,唔食羊:4},
+ good:['有溫泉，補返日本冇得玩嘅嘢','延吉朝鮮族美食好有特色','北坡西坡兩邊都睇到天池，7月仲有高山花海'],
+ bad:['天池大約兩三成機會因霧或大風關閉','城市之間高鐵車程較長','7月中至8月中係長白山最多人嘅時候'],
+ book:['長白山門票：官方小程序，提早 3–7 日','二道白河溫泉酒店','高鐵票（12306）'],
  city:[[126.6,45.8,'哈爾濱'],[129.5,42.9,'延吉'],[128.1,42.4,'長白山'],[123.4,41.8,'瀋陽']],
- d:['抵達哈爾濱，中央大街、聖索菲亞教堂','松花江、太陽島，食鍋包肉同俄式西餐','高鐵經長春去延吉，冷麵、延邊大學網紅牆','延吉水上市場早市、韓式燒牛肉','去長白山（二道白河），夜晚泡溫泉','長白山北坡：天池、長白瀑布、溫泉煲蛋','長白山西坡：千幾級樓梯睇天池、錦江大峽谷','高鐵去瀋陽，瀋陽故宮','張氏帥府、中街，食雞架飲啤酒','返程']},
-{id:'xj',n:'新疆北疆',c:'#7b5cd6',tag:'薰衣草、草原、雪山湖',temp:'北疆約 15–30°C，早晚涼',
- m:{涼爽:4,輕鬆:1,風景:5,食:3,唔食羊友好:2},cost:'$$$',
- good:'7月係北疆最靚嘅時候，薰衣草、賽里木湖同那拉提草原影相一流。',bad:'車程好長，要包車；羊肉係主角，唔食羊要逐餐講；檢查站多，要帶好證件。',
- city:[[87.6,43.8,'烏魯木齊'],[81.3,43.9,'伊寧'],[81.2,44.6,'賽里木湖'],[84.0,43.3,'那拉提'],[84.9,44.3,'獨山子']],
- d:['抵達烏魯木齊，國際大巴扎','天山天池一日遊','飛伊寧，喀贊其民俗區','霍城薰衣草（約 6月尾至 7月中最靚），住賽里木湖邊','賽里木湖日出、環湖，經果子溝大橋返伊寧','特克斯八卦城、喀拉峻草原','那拉提空中草原','獨庫公路北段、獨山子大峽谷','返烏魯木齊，食大盤雞、拌麵（揀牛肉或雞）','返程']},
-{id:'qg',n:'青甘大環線',c:'#e09f1f',tag:'鹽湖、沙漠、丹霞',temp:'約 12–28°C，日夜溫差大',
- m:{涼爽:4,輕鬆:1,風景:5,食:3,唔食羊友好:3},cost:'$$$',
- good:'一程有齊湖、鹽湖、沙漠、石窟同七彩丹霞，7月青海湖有油菜花。',bad:'差唔多日日長途車，要包車；海拔約 3000 米，可能有高山反應；莫高窟要網上預約。',
+ d:[
+ {t:'抵達哈爾濱',s:'中央大街、索菲亞教堂',go:'行百年歷史嘅中央大街石板路，睇聖索菲亞教堂，傍晚去松花江邊散步。',eat:'馬迭爾冰棍、紅腸、鍋包肉',tip:'夏天夜晚涼爽，好啱夜行。'},
+ {t:'哈爾濱',s:'老道外、松花江',go:'去老道外中華巴洛克街區影相，下晝搭船遊松花江或者去太陽島，夜晚食俄式西餐。',eat:'鐵鍋燉、俄式紅菜湯',tip:'中華巴洛克啲小店好好食。'},
+ {t:'哈爾濱 → 延吉',s:'高鐵大約半日',go:'經長春轉車去延吉，夜晚去延邊大學網紅牆影雙語招牌。',eat:'延吉冷麵、包飯',tip:'延吉成個城市都係中韓雙語。'},
+ {t:'延吉',s:'水上市場、民俗園',go:'朝早去水上市場食早餐，日間去中國朝鮮族民俗園租韓服影相，夜晚燒肉。',eat:'韓式燒牛肉、米腸、明太魚',tip:'燒肉多數係牛同豬，唔食羊都冇問題。'},
+ {t:'延吉 → 長白山',s:'包車約 2–3 小時',go:'住二道白河鎮，下晝喺美人松公園散步，夜晚泡火山溫泉。',eat:'山野菜、溫泉煲蛋',tip:'泡溫泉前後飲多啲水。'},
+ {t:'長白山北坡',s:'天池、長白瀑布、地下森林',go:'環保車轉倒站車上主峰，行幾分鐘就睇到天池。落山睇長白瀑布、聚龍溫泉群、綠淵潭同地下森林。',eat:'景區內溫泉煲蛋',tip:'7:30 前到山門，避開 10 點至 1 點排隊高峰。'},
+ {t:'轉去西坡',s:'1442 級樓梯、高山花園',go:'包車去松江河鎮（北坡同西坡相距約 110 公里），西坡要行 1442 級樓梯上去，但睇天池嘅視野更闊；7月有高山花園同錦江大峽谷。',eat:'人參雞湯',tip:'如果北坡見唔到天池，西坡係第二次機會。'},
+ {t:'長白山 → 瀋陽',s:'高鐵',go:'朝早有時間就補睇天池或者泡溫泉，之後搭高鐵去瀋陽。',eat:'瀋陽雞架、老雪啤酒',tip:'瀋陽燒烤夜市好熱鬧。'},
+ {t:'瀋陽',s:'瀋陽故宮、張氏帥府',go:'睇清朝入關前嘅瀋陽故宮同張學良故居張氏帥府，下晝行中街步行街。',eat:'老邊餃子、熏肉大餅',tip:'故宮要網上預約。'},
+ {t:'返程',s:'瀋陽經香港或廣州',go:'買人參、松子、紅腸做手信，飛返 Brisbane。',eat:'酸菜白肉',tip:'肉類手信入唔到澳洲，唔好買。'}]},
+{id:'xj',n:'新疆北疆',c:'#7b5cd6',tag:'薰衣草、草原、雪山、獨庫公路',one:'風景最震撼嘅一條線，7月係北疆最靚嘅季節：薰衣草、空中草原、冰川同全國最藍嘅高山湖。代價係日日坐車，同埋羊肉係主角。',
+ temp:'15–28°C，早晚涼',pace:'攰',alt:'大部分 1000–2000 米',cost:'¥6000–10000',lamb:'難',sell:'草原雪山、賽里木湖',
+ m:{涼爽:4,輕鬆:1,風景:5,食:3,唔食羊:2},
+ good:['7月係草原同花海嘅盛花期','一日過四季嘅獨庫公路','夜晚 10 點先天黑，玩得耐'],
+ bad:['景點分散，單程車程可以去到 6 小時','羊肉多，唔食羊要逐餐講','檢查站多，要帶護照；最貴嘅一條線'],
+ book:['包車：8 人要 9 座車或兩架車','那拉提自駕名額：提早 7 日喺官方公眾號搶','賽里木湖門票','新疆博物館預約'],
+ city:[[87.6,43.8,'烏魯木齊'],[84.9,44.3,'獨山子'],[84.0,43.3,'那拉提'],[81.8,43.2,'特克斯'],[80.9,42.9,'夏塔'],[81.3,43.9,'伊寧'],[81.2,44.6,'賽里木湖']],
+ d:[
+ {t:'抵達烏魯木齊',s:'新疆博物館、大巴扎',go:'去新疆博物館睇樓蘭古屍同「五星出東方」錦護膊，夜晚去國際大巴扎。',eat:'大盤雞、炒米粉',tip:'新疆用北京時間，但夜晚 10 點先天黑。'},
+ {t:'獨庫公路北段',s:'一日過四季',go:'經獨山子大峽谷入獨庫公路，由戈壁上到雪山再落草甸，傍晚到那拉提或者尼勒克。',eat:'椒麻雞、拌麵（揀牛肉）',tip:'獨庫公路約 6 月至 10 月先開放，避開周末，只可以喺觀景台停車。'},
+ {t:'那拉提空中草原',s:'騎馬、雪山草甸',go:'搭區間車上空中草原，騎馬行草原，背景係雪山，好似 Windows 桌布。',eat:'奶茶、饢',tip:'草原冇遮擋，防曬要做足。'},
+ {t:'特克斯 + 喀拉峻',s:'八卦城、立體草原',go:'去冇紅綠燈嘅特克斯八卦城，下晝去喀拉峻草原或者闊克蘇大峽谷，睇一層層嘅綠色山坡。',eat:'拉條子（揀牛肉）',tip:'喀拉峻有區間車，行程好長，帶乾糧。'},
+ {t:'夏塔古道',s:'冰川、輕徒步',go:'喺夏塔景區行輕徒步，睇冰川同雪山。7月昭蘇仲有大片油菜花同紫蘇花。',eat:'昭蘇馬奶酒（試吓就算）',tip:'山區午後可能有冰雹，帶雨衣。'},
+ {t:'去伊寧',s:'經伊昭公路',go:'經伊昭公路翻山（6 至 10 月開放，彎好多），去伊寧喀贊其民俗區睇藍色房屋，傍晚去伊犁河大橋睇日落。',eat:'冰淇淋、烤雞蛋',tip:'影當地人之前要問咗先。'},
+ {t:'霍城薰衣草 → 賽里木湖',s:'果子溝大橋',go:'去霍城睇薰衣草（大約 6 月中至 7 月中盛開），再經果子溝大橋去賽里木湖，住湖邊。',eat:'湖邊燒烤（揀雞同牛）',tip:'7月尾薰衣草可能已經收割，要睇花期。'},
+ {t:'賽里木湖',s:'環湖、日出日落',go:'包車環湖一圈（約 90 公里），每個觀景台停低影相，夜晚睇星。',eat:'自備零食',tip:'7月尾冰川融水令湖水最藍。'},
+ {t:'返烏魯木齊',s:'伊寧飛烏魯木齊',go:'返伊寧搭內陸機去烏魯木齊，夜晚食最後一餐。',eat:'烤包子要問係咪羊，可以食雞肉拌麵',tip:'陸路去烏魯木齊要 7 至 8 小時，飛機慳好多時間。'},
+ {t:'返程',s:'烏魯木齊轉機',go:'買葡萄乾、紅棗做手信，經內地轉機返 Brisbane。',eat:'酸奶',tip:'乾果入澳洲要申報。'}]},
+{id:'qg',n:'青甘大環線',c:'#b06a00',tag:'鹽湖、沙漠、石窟、丹霞',one:'一程睇齊湖、鹽湖、沙漠、石窟同七彩丹霞，係最多畢業旅行選嘅西北線。7月青海湖有油菜花，但差唔多日日都要坐 3 至 5 小時車。',
+ temp:'12–28°C，日夜溫差大',pace:'攰',alt:'青海段 3000 米以上',cost:'¥4000–6000',lamb:'一般',sell:'天空之鏡、莫高窟、沙漠',
+ m:{涼爽:4,輕鬆:1,風景:5,食:3,唔食羊:3},
+ good:['地貌最多變，影相一流','包車有司機兼講解','莫高窟同嘉峪關有歷史文化'],
+ bad:['日日長途車','海拔 3000 米以上，可能有高山反應','莫高窟 A 類票好難搶'],
+ book:['莫高窟 A 類票：大約提早 30 日搶','包車：8 人要 9 座車或兩架車','暑假住宿提早 2–3 個月訂'],
  city:[[101.8,36.6,'西寧'],[100.2,36.9,'青海湖'],[99.1,36.8,'茶卡'],[95.4,37.8,'大柴旦'],[94.7,40.1,'敦煌'],[98.3,39.8,'嘉峪關'],[100.4,38.9,'張掖'],[100.2,38.2,'祁連']],
- d:['抵達西寧，適應海拔，食牛肉麵同酸奶','青海湖二郎劍、油菜花田','茶卡鹽湖，去大柴旦','翡翠湖，長途車去敦煌','莫高窟（要預約），沙洲夜市','鳴沙山月牙泉、騎駱駝睇日落','嘉峪關關城，去張掖','七彩丹霞睇日落','祁連卓爾山，返西寧','返程']}
+ d:[
+ {t:'抵達西寧',s:'適應海拔',go:'行莫家街夜市，早啲休息適應約 2200 米海拔。',eat:'牛肉麵、老酸奶、甜醅',tip:'第一晚唔好沖涼太耐，飲多啲水。'},
+ {t:'塔爾寺 → 青海湖',s:'酥油花、油菜花',go:'朝早去塔爾寺睇酥油花同壁畫，下晝沿青海湖去二郎劍景區，7月湖邊有大片油菜花，住黑馬河。',eat:'炕鍋（揀雞或者牛）',tip:'黑馬河係睇青海湖日出嘅最佳位。'},
+ {t:'茶卡鹽湖',s:'天空之鏡',go:'黑馬河睇日出後去茶卡鹽湖，喺鹽湖上影倒影相，著紅色或者鮮色衫最出片。',eat:'帶乾糧，景區門口食物貴',tip:'租水鞋或者鞋套，鹽會割腳；陰天就跳去翡翠湖。'},
+ {t:'翡翠湖',s:'綠色鹽池',go:'去大柴旦翡翠湖，一格格綠色鹽池，日落時最靚，住大柴旦。',eat:'牦牛肉',tip:'大柴旦海拔 3000 米以上，行慢啲。'},
+ {t:'大柴旦 → 敦煌',s:'包車約 5 小時',go:'經過戈壁同雅丹地貌落到敦煌，夜晚行沙洲夜市。',eat:'杏皮水、釀皮、黃麵',tip:'海拔落返 1100 米左右，會舒服好多。'},
+ {t:'莫高窟',s:'千年壁畫',go:'先睇數字電影再入窟，有講解員帶你睇壁畫同佛像（A 類票大約 8 個窟），下晝去敦煌博物館或者睇《又見敦煌》。',eat:'敦煌釀皮、杏皮水',tip:'搶唔到 A 類票就買應急票，但只可以睇 4 個窟。'},
+ {t:'鳴沙山月牙泉',s:'騎駱駝、滑沙',go:'下晝 5 點後先去避開猛太陽，騎駱駝上沙丘、滑沙，等沙漠日落同月牙泉。',eat:'驢肉黃麵（敦煌名物）',tip:'租防沙鞋套，帶頭巾。'},
+ {t:'嘉峪關 → 張掖',s:'明長城西端',go:'去嘉峪關關城睇明長城最西端嘅關口，傍晚到張掖。',eat:'張掖搓魚面、炒炮仗',tip:'關城好大，預 2 至 3 個鐘。'},
+ {t:'七彩丹霞 → 祁連',s:'彩虹山、卓爾山',go:'朝早去七彩丹霞睇紅黃間條嘅山（日落更靚），之後經扁都口去祁連卓爾山。',eat:'祁連牦牛肉',tip:'網紅 U 型公路禁止停車，聽司機安排。'},
+ {t:'返西寧 → 返程',s:'西寧經內地轉機',go:'由祁連返西寧，買犛牛肉乾、枸杞做手信，飛返 Brisbane。',eat:'最後一碗牛肉麵',tip:'肉乾入唔到澳洲。'}]}
 ];
+const KEYS=['涼爽','輕鬆','風景','食','唔食羊'];
+const PPL=['Thomas','Lucien','Jessica','Tiffany','Lincoln','Parco','Steven','Q'];
 const WIKI={'昆明':['Dianchi','Kunming'],'大理':['Erhai','Dali City'],'麗江':['Old Town of Lijiang','Lijiang'],'香格里拉':['Songzanlin Monastery','Shangri-La City'],
 '成都':['Chengdu Research Base of Giant Panda Breeding','Chengdu'],'九寨溝':['Jiuzhaigou'],'重慶':['Hongyadong','Chongqing'],'武隆':['Three Natural Bridges','Wulong Karst','Wulong District'],
 '哈爾濱':['Saint Sophia Cathedral in Harbin','Harbin'],'延吉':['Yanji'],'長白山':['Heaven Lake','Changbai Mountain'],'瀋陽':['Mukden Palace','Shenyang'],
-'烏魯木齊':['Heavenly Lake of Tianshan','Ürümqi'],'伊寧':['Yining City','Yining'],'賽里木湖':['Sayram Lake'],'那拉提':['Nalati','Xinyuan County'],'獨山子':['Duku Highway','Dushanzi District'],
-'西寧':['Xining'],'青海湖':['Qinghai Lake'],'茶卡':['Chaka Salt Lake','Qarhan Salt Lake'],'大柴旦':['Da Qaidam','Da Qaidam Town'],'敦煌':['Mogao Caves','Dunhuang'],'嘉峪關':['Jiayu Pass'],'張掖':['Zhangye National Geopark','Zhangye'],'祁連':['Qilian Mountains','Qilian County']};
-const IMG={};
-const photo=n=>{const i=IMG[n];return `<figure>${i?`<img src="${esc(i.src)}" alt="${esc(n)}" loading="lazy"><a class="cr" href="${esc(i.file)}" target="_blank" rel="noopener">© Wikimedia</a>`:''}<figcaption>${esc(n)}</figcaption></figure>`};
-const loadImgs=async()=>{try{const all=[...new Set(Object.values(WIKI).flat())];const got={};
- for(let k=0;k<all.length;k+=45){const u='https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize=900&redirects=1&format=json&origin=*&titles='+encodeURIComponent(all.slice(k,k+45).join('|'));
-  const j=await (await fetch(u)).json();const q=j.query||{};const map={};
-  for(const a of [...(q.normalized||[]),...(q.redirects||[])])map[a.from]=a.to;
-  const byT={};for(const pg of Object.values(q.pages||{}))if(pg.thumbnail&&pg.pageimage)byT[pg.title]={src:pg.thumbnail.source,file:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pg.pageimage)};
-  for(const t of all.slice(k,k+45)){let x=t;for(let n=0;n<3&&map[x];n++)x=map[x];if(byT[x])got[t]=byT[x]}}
- for(const [n,ts] of Object.entries(WIKI)){const t=ts.find(t=>got[t]);if(t)IMG[n]=got[t]}
- renderRoutes();}catch(e){}};
-const KEYS=['涼爽','輕鬆','風景','食','唔食羊友好'];
+'烏魯木齊':['Xinjiang Museum','Ürümqi'],'獨山子':['Duku Highway','Dushanzi District'],'那拉提':['Nalati','Xinyuan County'],'特克斯':['Tekes County'],'夏塔':['Zhaosu County'],'伊寧':['Yining City','Yining'],'賽里木湖':['Sayram Lake'],
+'西寧':['Kumbum Monastery','Xining'],'青海湖':['Qinghai Lake'],'茶卡':['Chaka Salt Lake','Qarhan Salt Lake'],'大柴旦':['Da Qaidam','Da Qaidam Town'],'敦煌':['Mogao Caves','Dunhuang'],'嘉峪關':['Jiayu Pass'],'張掖':['Zhangye National Geopark','Zhangye'],'祁連':['Qilian Mountains','Qilian County']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let votes={},me=null,myId=null,db=null;
-const mine=()=>votes[myId]||{name:'',top:'',ok:[],note:''};
-
-$('legend').innerHTML=R.map(r=>`<span><i style="background:${r.c}"></i>${r.n}</span>`).join('');
+const IMG={};let votes={},cur=(location.hash.slice(1)&&R.find(r=>r.id===location.hash.slice(1)))?location.hash.slice(1):'yn',writing=false;
+const pid=n=>'july2027-'+n;let myName='';try{myName=localStorage.getItem('julyName')||''}catch(e){}if(!PPL.includes(myName))myName='';
+const mine=()=>votes[pid(myName)]||{top:'',ok:[],note:''};
+const dots=(v,c)=>`<span class="dots">${[1,2,3,4,5].map(n=>`<i style="${n<=v?'background:'+c:''}"></i>`).join('')}</span>`;
 
 const svg=$('map');
 const drawMap=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
- const px=l=>16+(l-78)/(134-78)*(W-32),py=a=>16+(49-a)/(49-20)*(H-32),small=W<520;
- let g='';for(let lo=80;lo<=130;lo+=5)for(let la=21;la<=48;la+=3)g+=`<circle cx="${px(lo)}" cy="${py(la)}" r="1.6" fill="currentColor" opacity=".18"/>`;
- g+=`<g><circle cx="${px(114.2)}" cy="${py(22.3)}" r="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="${px(114.2)+10}" y="${py(22.3)+5}" font-size="13" fill="currentColor">香港</text></g>`;
- for(const r of R){const pts=r.city.map(c=>[px(c[0]),py(c[1])]);
-  g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${r.c}" stroke-width="${small?4:6}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  r.city.forEach((c,i)=>{const [x,y]=pts[i];g+=`<circle cx="${x}" cy="${y}" r="${small?4:6}" fill="var(--bg)" stroke="${r.c}" stroke-width="3"/>`;
-   if(!small||i===0)g+=`<text x="${x+9}" y="${y-8}" font-size="${small?11:13}" font-weight="700" fill="currentColor" paint-order="stroke" stroke="var(--card)" stroke-width="4">${small?r.n:c[2]}</text>`});}
- svg.innerHTML=g;};
+ const px=l=>18+(l-78)/(134-78)*(W-36),py=a=>18+(49-a)/(49-20)*(H-36),sm=W<520;
+ let g='';for(let lo=80;lo<=130;lo+=5)for(let la=21;la<=48;la+=3)g+=`<circle cx="${px(lo)}" cy="${py(la)}" r="1.6" fill="currentColor" opacity=".16"/>`;
+ g+=`<circle cx="${px(114.2)}" cy="${py(22.3)}" r="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="${px(114.2)+10}" y="${py(22.3)+5}" font-size="13" fill="currentColor">香港</text>`;
+ for(const r of R){const on=r.id===cur,pts=r.city.map(c=>[px(c[0]),py(c[1])]);
+  g+=`<g style="cursor:pointer" data-go="${r.id}" opacity="${on?1:.45}"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${r.c}" stroke-width="${on?(sm?6:9):(sm?4:6)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  r.city.forEach((c,i)=>{const [x,y]=pts[i];g+=`<circle cx="${x}" cy="${y}" r="${on?7:5}" fill="var(--bg)" stroke="${r.c}" stroke-width="3"/>`;
+   if(i===0)g+=`<text x="${x+10}" y="${y-9}" font-size="${sm?11:14}" font-weight="${on?900:700}" fill="${on?r.c:'currentColor'}" paint-order="stroke" stroke="var(--card)" stroke-width="4">${r.n}</text>`});g+='</g>';}
+ svg.innerHTML=g;const cr=R.find(r=>r.id===cur);$('mapcap').innerHTML=`<b style="color:${cr.c}">${cr.n}</b>：${cr.city.map(c=>c[2]).join(' → ')}<br><small>撳地圖上嘅線轉路線</small>`;};
 const ro=new ResizeObserver(drawMap);ro.observe(svg);
 
-const renderRoutes=()=>{const my=mine();
- $('routes').innerHTML=R.map(r=>{const top=my.top===r.id,ok=my.ok.includes(r.id);
- return `<article class="route" id="r-${r.id}"><div class="rhead" style="background:${r.c}"><h3>${r.n}</h3><p>${r.tag}，${r.temp}</p></div>
- <div class="photos" aria-label="${r.n} 相片">${r.city.map(c=>photo(c[2])).join('')}</div>
- <div class="rbody"><ol class="days">${r.d.map((t,i)=>`<li><b>第${i+1}日</b><span>${t}</span></li>`).join('')}</ol>
- <div class="side">${KEYS.map(k=>`<div class="meter"><span>${k}</span><span class="dots" aria-label="${k} ${r.m[k]} 分（5 分滿分）">${[1,2,3,4,5].map(n=>`<i style="${n<=r.m[k]?'background:'+r.c:''}"></i>`).join('')}</span></div>`).join('')}
- <div class="meter"><span>大概消費</span><b>${r.cost}</b></div>
- <div><h4>好處</h4><p>${r.good}</p></div><div><h4>要留意</h4><p>${r.bad}</p></div>
- <div><h4>睇相同攻略</h4><div class="links">${r.city.map(c=>`<a href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c[2]+' 7月 攻略')}" target="_blank" rel="noopener">${c[2]} 小紅書 ↗</a>`).join('')}<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.city.map(c=>c[2]).join(' ')+' 風景')}" target="_blank" rel="noopener">Google 圖片 ↗</a></div></div>
- <div class="acts"><button type="button" data-top="${r.id}" aria-pressed="${top}" style="${top?'background:'+r.c:''}">${top?'✓ 我最想去':'我最想去'}</button>
- <button type="button" data-ok="${r.id}" aria-pressed="${ok}" style="${ok?'background:'+r.c:''}">${ok?'✓ 都可以':'都可以'}</button></div></div></div></article>`}).join('');};
+const renderNav=()=>{$('nav').innerHTML=R.map(r=>`<a href="#${r.id}" data-go="${r.id}" aria-current="${r.id===cur}" style="${r.id===cur?'background:'+r.c:''}"><i style="background:${r.id===cur?'#fff':r.c}"></i>${r.n}</a>`).join('')+'<a href="#compare">比較</a><a href="#vote">投票</a>';};
+const renderCmp=()=>{$('cmp').innerHTML=R.map(r=>`<tr><td data-l="路線"><a href="#${r.id}" data-go="${r.id}" style="color:inherit;text-decoration:none"><i style="background:${r.c}"></i>${r.n}</a></td><td data-l="天氣">${r.temp}</td><td data-l="節奏">${r.pace}</td><td data-l="海拔">${r.alt}</td><td data-l="每人預算" class="num">${r.cost}</td><td data-l="唔食羊">${r.lamb}</td><td data-l="最大賣點">${r.sell}</td></tr>`).join('');};
+const photo=n=>{const i=IMG[n];return `<figure>${i?`<img src="${esc(i.src)}" alt="${esc(n)}" loading="lazy"><a class="cr" href="${esc(i.file)}" target="_blank" rel="noopener">© Wikimedia</a>`:''}<figcaption>${esc(n)}</figcaption></figure>`};
+const voteBtns=r=>{const my=mine(),top=my.top===r.id,ok=my.ok.includes(r.id);return `<div class="vote"><button type="button" data-top="${r.id}" aria-pressed="${top}">${top?'✓ 首選':'我最想去'}</button><button type="button" data-ok="${r.id}" aria-pressed="${ok}">${ok?'✓ 都可以':'都可以'}</button></div>`};
+let openDays=new Set([0]);
+const renderDetail=()=>{const r=R.find(x=>x.id===cur);document.documentElement.style.setProperty('--rc',r.c);
+ $('rd').innerHTML=`<div class="rtop"><h2>${r.n}</h2><p>${r.one}</p><div class="chips"><span>${r.temp}</span><span>節奏：${r.pace}</span><span>${r.alt}</span><span>每人 ${r.cost}</span></div></div>
+ <div class="photos" id="ph">${r.city.map(c=>photo(c[2])).join('')}</div>
+ <div class="pnav"><button type="button" data-ph="-1" aria-label="上一張相">←</button><button type="button" data-ph="1" aria-label="下一張相">→</button></div>
+ <div class="rbody"><div><div class="tlbar"><h3>逐日行程</h3><button type="button" id="all">${openDays.size===10?'全部收埋':'全部打開'}</button></div>
+ <ol class="tl">${r.d.map((d,i)=>`<li><details data-i="${i}" ${openDays.has(i)?'open':''}><summary><span class="dn">${i+1}</span><b>${d.t}</b><small>${d.s}</small></summary>
+ <div class="more"><p><b>玩咩</b>${d.go}</p><p><b>食咩</b>${d.eat}</p><div class="tip">💡 ${d.tip}</div></div></details></li>`).join('')}</ol></div>
+ <aside class="side"><div class="box"><h4>投呢條線</h4>${voteBtns(r)}<div class="vhint">${myName?'以 '+esc(myName)+' 身份投票':'未揀名，撳落去會帶你去揀名'}</div></div>
+ <div class="box"><h4>評分</h4>${KEYS.map(k=>`<div class="meter"><span>${k}</span>${dots(r.m[k],r.c)}</div>`).join('')}</div>
+ <div class="box"><h4>點解揀佢</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="box"><h4>要留意</h4><ul>${r.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="box"><h4>要提早訂</h4><ul>${r.book.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="box"><h4>睇真實相同攻略</h4><div class="links">${r.city.map(c=>`<a href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c[2]+' 7月 攻略')}" target="_blank" rel="noopener">${c[2]} 小紅書 ↗</a>`).join('')}<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.city.map(c=>c[2]).join(' '))}" target="_blank" rel="noopener">Google 圖片 ↗</a></div></div></aside></div>`;};
 
-const names=id=>votes[id]?.name||id.replace('july2027-','');
-const renderTally=()=>{const list=Object.entries(votes);
- const sc=R.map(r=>{const t=list.filter(([,v])=>v.top===r.id),o=list.filter(([,v])=>v.top!==r.id&&(v.ok||[]).includes(r.id));return{r,t,o,s:t.length*2+o.length}});
- const max=Math.max(2,...sc.map(x=>x.s)),best=[...sc].sort((a,b)=>b.s-a.s)[0];
- $('leadline').textContent=list.length&&best.s?`暫時領先：${best.r.n}（${list.length} 人投咗）`:'投票結果';
- $('tally').innerHTML=sc.map(x=>`<div class="row"><b>${x.r.n}</b><div class="bar" aria-hidden="true"><span style="width:${x.t.length*2/max*100}%;background:${x.r.c}"></span><span class="ok" style="width:${x.o.length/max*100}%;background:${x.r.c}"></span></div><em>${x.s} 分</em>
-  ${x.t.length+x.o.length?`<div class="who">首選：${x.t.map(([id])=>esc(names(id))).join('、')||'冇'}；都可以：${x.o.map(([id])=>esc(names(id))).join('、')||'冇'}</div>`:''}</div>`).join('');
- const ns=list.filter(([,v])=>v.note);
- $('notes').innerHTML=ns.length?ns.map(([id,v])=>`<li><small>${esc(names(id))}</small>${esc(v.note)}</li>`).join(''):'<li><small>未有留言</small>第一個留言啦。</li>';};
-const render=()=>{renderRoutes();renderTally();renderMe();};
-let writing=false;
+const renderVote=()=>{const list=Object.entries(votes),my=mine();
+ $('me').innerHTML=PPL.map(n=>`<button type="button" data-me="${n}" aria-pressed="${n===myName}">${n}</button>`).join('');
+ $('quick').innerHTML=R.map(r=>`<div style="display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;align-items:center;--rc:${r.c}"><b>${r.n}</b>${voteBtns(r)}</div>`).join('');
+ const sc=R.map(r=>{const t=list.filter(([,v])=>v.top===r.id),o=list.filter(([,v])=>v.top!==r.id&&v.ok.includes(r.id));return{r,t,o,s:t.length*2+o.length}});
+ const max=Math.max(2,...sc.map(x=>x.s)),best=[...sc].sort((a,b)=>b.s-a.s)[0],nm=id=>esc(id.replace('july2027-',''));
+ $('tally').innerHTML=sc.map(x=>`<div class="row"><b>${x.r.n}</b><div class="bar" aria-hidden="true"><span style="width:${x.t.length*2/max*100}%;background:${x.r.c}"></span><span class="ok" style="width:${x.o.length/max*100}%;background:${x.r.c}"></span></div><em>${x.s} 分</em>${x.t.length+x.o.length?`<div class="who">首選：${x.t.map(([id])=>nm(id)).join('、')||'冇'}；都可以：${x.o.map(([id])=>nm(id)).join('、')||'冇'}</div>`:''}</div>`).join('');
+ const done=PPL.filter(n=>votes[pid(n)]&&votes[pid(n)].top),not=PPL.filter(n=>!done.includes(n));
+ $('wait').textContent=not.length?`未揀首選：${not.join('、')}`:'全部人都投咗 🎉';
+ $('leader').innerHTML=best.s?`暫時領先：<span style="color:${best.r.c}">${best.r.n}</span>（${best.s} 分）<small>${done.length}/8 人揀咗首選</small>`:'未有人投票<small>喺最底撳你個名開始投</small>';
+ const ns=list.filter(([,v])=>v.note);$('notes').innerHTML=ns.length?ns.map(([id,v])=>`<li><small>${nm(id)}</small>${esc(v.note)}</li>`).join(''):'<li><small>未有留言</small>有咩想加想改就寫喺度。</li>';};
+const render=()=>{renderNav();renderCmp();renderDetail();renderVote();drawMap();};
+
+const go=id=>{if(!R.find(r=>r.id===id))return;cur=id;openDays=new Set([0]);render();loadImgs();};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(R.find(r=>r.id===h)){go(h);$('detail').scrollIntoView()}});
+
 const CFG=window.TRIP_CONFIG||{};const API=CFG.url?CFG.url.replace(/\/$/,'')+'/rest/v1/july_votes':'';
 const H={apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'};
-const PPL=['Thomas','Lucien','Jessica','Tiffany','Lincoln','Parco','Steven','Q'];
-const pid=n=>'july2027-'+n;let myName='';try{myName=localStorage.getItem('julyName')||''}catch(e){}
-if(!PPL.includes(myName))myName='';myId=myName?pid(myName):null;
-const renderMe=()=>{$('me').innerHTML=PPL.map(n=>`<button type="button" data-me="${n}" aria-pressed="${n===myName}">${n}</button>`).join('');
- const done=PPL.filter(n=>votes[pid(n)]&&votes[pid(n)].top);const not=PPL.filter(n=>!done.includes(n));
- $('wait').textContent=not.length?`未揀首選：${not.join('、')}`:'全部人都投咗 🎉';};
 const save=async patch=>{
+ if(!myName){$('status').textContent='請先撳你個名。';$('vote').scrollIntoView();return}
  if(!API){$('status').textContent='投票系統未設定好。';return}
- if(!myName){$('status').textContent='請先喺上面撳你個名。';$('me').scrollIntoView({behavior:'smooth',block:'center'});return}
- const cur=mine();const next={...cur,...patch,name:myName};
- if(writing)return;writing=true;votes[myId]=next;render();
- try{const r=await fetch(API+'?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:myId,name:next.name,top:next.top,ok:next.ok,note:next.note,updated_at:new Date().toISOString()})});
-  $('status').textContent=r.ok?'已經記低 ✓':'記唔到，遲啲再試。'}
- catch(e){$('status').textContent='網絡有問題，記唔到，遲啲再試。'}
+ if(writing)return;writing=true;const next={...mine(),...patch};votes[pid(myName)]=next;render();
+ try{const r=await fetch(API+'?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:pid(myName),name:myName,top:next.top,ok:next.ok,note:next.note,updated_at:new Date().toISOString()})});
+  $('status').textContent=r.ok?'已經記低 ✓':'記唔到，遲啲再試。'}catch(e){$('status').textContent='網絡有問題，記唔到，遲啲再試。'}
  writing=false;};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.top){const id=b.dataset.top,cur=mine();save({top:cur.top===id?'':id,ok:cur.ok.filter(x=>x!==id)})}
- else if(b.dataset.ok){const id=b.dataset.ok,cur=mine();if(cur.top===id)return;save({ok:cur.ok.includes(id)?cur.ok.filter(x=>x!==id):[...cur.ok,id]})}});
-$('me').addEventListener('click',e=>{const b=e.target.closest('button[data-me]');if(!b)return;myName=b.dataset.me;myId=pid(myName);try{localStorage.setItem('julyName',myName)}catch(x){}render();$('status').textContent=`你好 ${myName}，揀好會自動記低。`});
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-top],[data-ok],[data-me],[data-ph],#all');if(!t)return;
+ if(t.dataset.go){e.preventDefault();history.replaceState(null,'','#'+t.dataset.go);go(t.dataset.go);if(t.closest('.map,.cmp'))$('detail').scrollIntoView();}
+ else if(t.dataset.top){const id=t.dataset.top,m=mine();save({top:m.top===id?'':id,ok:m.ok.filter(x=>x!==id)})}
+ else if(t.dataset.ok){const id=t.dataset.ok,m=mine();if(m.top===id)return;save({ok:m.ok.includes(id)?m.ok.filter(x=>x!==id):[...m.ok,id]})}
+ else if(t.dataset.me){myName=t.dataset.me;try{localStorage.setItem('julyName',myName)}catch(x){}render();$('status').textContent=`你好 ${myName}，揀好會自動記低。`}
+ else if(t.dataset.ph){const p=$('ph');p.scrollBy({left:Number(t.dataset.ph)*p.clientWidth*.8,behavior:'smooth'})}
+ else if(t.id==='all'){const r=R.find(x=>x.id===cur);openDays=openDays.size===r.d.length?new Set():new Set(r.d.map((_,i)=>i));renderDetail();}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.i){const i=+d.dataset.i;d.open?openDays.add(i):openDays.delete(i);const b=$('all');if(b)b.textContent=openDays.size===10?'全部收埋':'全部打開'}},true);
 $('nf').addEventListener('submit',e=>{e.preventDefault();save({note:$('nt').value.trim().slice(0,200)});$('nt').value=''});
-$('copy').addEventListener('click',async()=>{const list=Object.values(votes);
- const txt='7月中國行投票結果\n'+R.map(r=>{const t=list.filter(v=>v.top===r.id).length,o=list.filter(v=>v.top!==r.id&&(v.ok||[]).includes(r.id)).length;return `${r.n}：首選 ${t}，都可以 ${o}（${t*2+o} 分）`}).join('\n');
+$('copy').addEventListener('click',async()=>{const l=Object.values(votes);
+ const txt='7月中國行投票結果\n'+R.map(r=>{const t=l.filter(v=>v.top===r.id).length,o=l.filter(v=>v.top!==r.id&&v.ok.includes(r.id)).length;return `${r.n}：首選 ${t}，都可以 ${o}（${t*2+o} 分）`}).join('\n')+'\n'+location.href.split('#')[0];
  try{await navigator.clipboard.writeText(txt);$('copyst').textContent='已複製'}catch(x){$('copyst').textContent=txt}});
 
-const pull=async()=>{if(!API||writing)return;try{const r=await fetch(API+'?select=id,name,top,ok,note&order=updated_at.asc',{headers:H});if(!r.ok)throw 0;const rows=await r.json();
- const o={};for(const v of rows)o[v.id]={name:String(v.name||'').slice(0,20),top:String(v.top||''),ok:Array.isArray(v.ok)?v.ok.map(String):[],note:String(v.note||'').slice(0,200)};
- if(!writing){votes=o;render()}
+const pull=async()=>{if(!API||writing)return;try{const r=await fetch(API+'?select=id,name,top,ok,note',{headers:H});if(!r.ok)throw 0;const rows=await r.json();
+ const o={};for(const v of rows)if(PPL.map(pid).includes(v.id))o[v.id]={top:String(v.top||''),ok:Array.isArray(v.ok)?v.ok.map(String):[],note:String(v.note||'').slice(0,200)};
+ if(!writing&&JSON.stringify(o)!==JSON.stringify(votes)){votes=o;renderVote();if(myName)renderDetail()}
  $('status').textContent=myName?`你好 ${myName}，揀好會自動記低。`:'先撳你個名，再揀路線。';
 }catch(e){$('status').textContent='暫時讀唔到投票結果，等陣自動再試。'}};
+
+let loading=false;const loadImgs=async()=>{if(loading)return;const need=[...new Set(R.flatMap(r=>r.city.map(c=>c[2])))].filter(n=>!IMG[n]&&WIKI[n]);if(!need.length)return;loading=true;
+ try{const all=[...new Set(need.flatMap(n=>WIKI[n]))],got={};
+ for(let k=0;k<all.length;k+=45){const part=all.slice(k,k+45);const u='https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize=1000&redirects=1&format=json&origin=*&titles='+encodeURIComponent(part.join('|'));
+  const j=await (await fetch(u)).json(),q=j.query||{},map={},byT={};
+  for(const a of [...(q.normalized||[]),...(q.redirects||[])])map[a.from]=a.to;
+  for(const pg of Object.values(q.pages||{}))if(pg.thumbnail&&pg.pageimage)byT[pg.title]={src:pg.thumbnail.source,file:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pg.pageimage)};
+  for(const t of part){let x=t;for(let n=0;n<3&&map[x];n++)x=map[x];if(byT[x])got[t]=byT[x]}}
+ for(const n of need){const t=WIKI[n].find(t=>got[t]);if(t)IMG[n]=got[t]}
+ const p=$('ph'),sl=p?p.scrollLeft:0;renderDetail();if($('ph'))$('ph').scrollLeft=sl;}catch(e){}loading=false;};
+
 render();pull();setInterval(pull,8000);loadImgs();
 }
 </script>
