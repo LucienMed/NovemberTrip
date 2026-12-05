@@ -105,7 +105,7 @@ input{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);pad
 .tl .dn{position:absolute;left:4px;top:6px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:4px solid var(--rc);font-weight:900;font-size:15px}
 .tl details[open] summary{background:color-mix(in srgb,var(--rc) 14%,var(--bg))}
 .tl .more{padding:10px 14px 4px;display:grid;gap:8px}
-.tl .more p{margin:0}.tl .more p b{display:inline-block;min-width:3.2em;color:var(--rc)}
+.tl .more p{margin:0}.tl .more p b{display:inline-block;min-width:3.2em;color:var(--rc)}.tl .more p{padding-left:3.2em;text-indent:-3.2em}
 .tl .tip{font-size:14px;background:color-mix(in srgb,#ffb400 16%,var(--bg));border-radius:10px;padding:8px 12px}
 .tlbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 .tlbar h3{font-size:22px;font-weight:900}
@@ -187,24 +187,26 @@ footer{color:var(--mut);font-size:13px}
 <script>
 {
 const R=[
-{id:'yn',n:'雲南經典',c:'#0f8b8d',tag:'涼爽古城、雪山、菌子火鍋',one:'由昆明慢慢行上香格里拉，每日海拔升少少唔易高反。7月係野生菌季，大理麗江食菌子火鍋最正，城市之間有高鐵，唔使日日坐長途車。',
- temp:'15–25°C，雨季',pace:'中',alt:'最高約 3300 米（雪山約 4500 米）',cost:'¥3000–4500',lamb:'好友好',sell:'菌子火鍋、洱海、玉龍雪山',
+{id:'yn',n:'雲南經典',c:'#0f8b8d',tag:'涼爽古城、雪山、菌子火鍋',one:'小紅書最多人行嘅「昆明 → 大理 → 麗江 → 香格里拉」順序，海拔由 1900 米慢慢升到 3300 米，唔易高反。成程坐動車（大理 2h、麗江 2h、香格里拉 1.5h），唔使包長途車。7月係野生菌季，菌子火鍋最正。',
+ temp:'15–25°C，雨季',pace:'中',alt:'最高約 3300 米（雪山頂約 4680 米）',cost:'¥3000–4500',lamb:'好友好',sell:'菌子火鍋、洱海、玉龍雪山',
  m:{涼爽:5,輕鬆:3,風景:4,食:5,唔食羊:5},
- good:['高鐵連住昆明、大理、麗江，交通最方便','7月菌子當造，食物選擇多','古城、雪山、藏區風情一程有齊'],
- bad:['7月雨季，下晝成日落雨','香格里拉海拔約 3300 米','古城商業化，買嘢要格價'],
- book:['玉龍雪山大索道：「丽江旅游集团」小程序，盡早搶','高鐵票：12306 App','麗江去香格里拉包車','普達措國家公園門票'],
+ good:['城市之間全部有動車，交通最方便','7月菌子當造，大理麗江有好多菌子火鍋','古城、洱海、雪山、藏區一程有齊','麗江夜晚有民謠酒吧，8 個人一齊去好玩'],
+ bad:['7月雨季，下晝成日落雨','香格里拉約 3300 米，雪山頂約 4680 米','古城商業化，大理古城中間區域住會嘈'],
+ book:['玉龍雪山大索道：可以提早 7 日預約，一開就搶','動車票（12306）：昆明→大理約 ¥145，大理→麗江約 ¥80','普達措、松贊林寺門票','香格里拉飛昆明機票'],
+ alt:['想去西雙版納：喺昆明多留 2 日，搭動車去（約 3.5 小時），玩中科院植物園（¥80）、傣族園日日潑水節（¥45）、曼聽公園（¥45）、總佛寺同星光夜市；記得帶驅蚊水同著深色衫','想 chill 啲：用瀘沽湖（¥70）換香格里拉，海拔低啲，環湖睇日出日落','想睇日照金山：香格里拉多留 2 日去梅里雪山，要包車'],
+ ref:[['怡寶的旅遊日記','路線順序、動車時間同門票價錢'],['卑微小吳_','10 日不趕路實測，洱海西線同玉龍雪山細節'],['DylanLeong','8 日 7 夜行程，有虎跳峽、納帕海'],['魔都小平','住邊區同大理麗江餐廳、酒吧']],
  city:[[102.7,25.0,'昆明'],[100.2,25.6,'大理'],[100.2,26.9,'麗江'],[99.7,27.8,'香格里拉']],
  d:[
- {t:'抵達昆明',s:'輕鬆適應',go:'落機搭車入市區（約 30 分鐘），行翠湖公園同昆明老街，唔好排太多嘢。',eat:'過橋米線、汽鍋雞',tip:'昆明海拔約 1900 米，第一日早啲瞓。'},
- {t:'昆明 → 大理',s:'高鐵約 2 小時',go:'下晝入住大理古城，行人民路同復興路，夜晚有街頭音樂同手作小店。',eat:'乳扇、烤餌塊',tip:'住古城方便行街，住洱海邊景靚啲。'},
- {t:'洱海西岸騎車',s:'洱海生態廊道、喜洲',go:'租電單車或者包車行洱海生態廊道，龍龕碼頭至磻溪 S 彎最出片。下晝去喜洲古鎮睇白族民居同大片稻田。',eat:'喜洲粑粑、酸辣魚',tip:'7月下晝成日落雨，騎車排朝早。'},
- {t:'蒼山 + 雙廊',s:'索道上山、海景日落',go:'搭蒼山洗馬潭索道上山睇雲海同高山湖，下晝去洱海東岸雙廊古鎮，搵間海景 cafe 等日落。',eat:'菌子火鍋',tip:'菌子要揀大間正規餐廳，煮夠時間先食，唔好自己亂採。'},
- {t:'大理 → 麗江',s:'高鐵約 1.5 小時',go:'入住後行束河古鎮，比大研古城清靜好多；夜晚去大研古城四方街睇燈籠夜景。',eat:'臘排骨火鍋、雞豆涼粉',tip:'古城買銀器、扎染要格價。'},
- {t:'玉龍雪山',s:'冰川公園、藍月谷',go:'搭大索道上冰川公園（約 4500 米），落山去藍月谷睇土耳其藍色湖水，最後去白沙古鎮睇壁畫。',eat:'納西烤魚',tip:'大索道票要提早喺小程序搶；帶厚外套，可以買氧氣樽。'},
- {t:'麗江 → 香格里拉',s:'包車約 4 小時',go:'順路停虎跳峽睇金沙江衝過峽谷，下晝去獨克宗古城，幾個人一齊推世界最大嘅轉經筒。',eat:'犛牛肉火鍋、酥油茶',tip:'香格里拉約 3300 米，當晚唔好飲酒、唔好沖涼太耐。'},
- {t:'普達措 + 松贊林寺',s:'高山湖、小布達拉宮',go:'普達措國家公園行木棧道睇高山湖同草甸，下晝去松贊林寺（有「小布達拉宮」之稱）睇金頂。',eat:'青稞餅、藏式石鍋雞',tip:'行慢啲，高原上唔好跑。'},
- {t:'返昆明',s:'飛機或經麗江搭高鐵',go:'返昆明後去斗南花市，大扎玫瑰幾蚊人仔，晚市最熱鬧。',eat:'最後一餐菌子火鍋',tip:'香格里拉有直飛昆明航班，慳時間。'},
- {t:'返程',s:'昆明經香港或廣州',go:'執行李、買鮮花餅做手信，飛返 Brisbane。',eat:'鮮花餅',tip:'鮮花餅保質期短，臨走先買。'}]},
+ {t:'抵達昆明',s:'翠湖、昆明老街',go:'落機搭車入市區（約 30 分鐘），行昆明老街同翠湖公園，兩個都免費，輕鬆適應就得。',eat:'小鍋米線、烤洋芋、過橋米線',stay:'昆明老街或者翠湖附近（塘子巷、五一路都方便）',tip:'昆明海拔約 1900 米，第一日早啲瞓。'},
+ {t:'昆明 → 大理',s:'動車約 2 小時（約 ¥145）',go:'下晝入住，行大理古城、人民路、洋人街，夜晚上五華樓睇夜景。',eat:'烤乳扇、喜洲粑粑',stay:'大理古城（避開中間最嘈嘅區域）或者才村、龍龕碼頭一帶，朝早可以睇洱海',tip:'想住海景房就揀雙廊。'},
+ {t:'洱海西線',s:'龍龕碼頭 → 喜洲古鎮',go:'朝早去龍龕碼頭睇日出，之後喺洱海生態廊道踩電單車，經才村、磻溪 S 灣、廊橋，最後到喜洲古鎮睇白族民居同稻田。想影靚相可以叫旅拍（有人分享 ¥100 有 9 張）。',eat:'桃紅小館：白族酸辣魚、餌塊辣子雞',fee:'全部免費',tip:'生態廊道入面只可以租佢哋嘅共享電單車，留意電量同還車點；喜洲門口有巴士返古城（約 ¥10）。朝早海邊凍，帶件外套。'},
+ {t:'蒼山 + 雙廊',s:'崇聖寺三塔、海景日落',go:'朝早去崇聖寺三塔（大理地標），或者搭蒼山索道上山睇雲海；下晝去洱海東岸雙廊古鎮，喺海景 cafe 等日落。',eat:'野蘇朵：野果酸湯 + 野生菌鴛鴦鍋',fee:'崇聖寺三塔 ¥75（7:10–17:00）',tip:'菌子一定要煮夠時間先食，唔好自己亂採。'},
+ {t:'大理 → 麗江',s:'動車約 2 小時（約 ¥80）',go:'入住後行麗江古城：南門、忠義市場、四方街、萬古樓附近小巷、大水車、大研花巷。夜晚去雲集民謠酒吧，成場一齊大合唱。',eat:'臘排骨火鍋、納西烤肉',stay:'麗江古城南門或者忠義市場附近（3 晚）',tip:'古城買銀器、扎染要格價。'},
+ {t:'玉龍雪山',s:'冰川公園、藍月谷、雲杉坪',go:'搭大索道上冰川公園頂（約 4680 米），落山去藍月谷睇奶藍色湖水（套票包，喺水月閣落車），再去雲杉坪草甸。夜晚去白沙古鎮，喺白沙晚風酒吧圍住篝火聽歌。',eat:'菌自由：野生菌火鍋',fee:'進山 ¥100 + 大索道 ¥140；雲杉坪 ¥60（有大索道票只需加 ¥40）；7:30–16:30',tip:'提早 7 日預約；喺南門搭 101 巴士或者拼車上山；帶防風外套、朱古力，可以買氧氣樽，行樓梯要慢。'},
+ {t:'麗江慢遊',s:'束河古鎮、拉市海',go:'睡到自然醒，去拉市海騎馬或者納西部落牧場，下晝行束河古鎮，比大研古城清靜好多。',eat:'雲雪麗：雪山魚、自磨泉水豆腐',tip:'想睇日照金山可以去甘海子或者東巴谷睇日出，要好早起身。'},
+ {t:'麗江 → 香格里拉',s:'動車約 1.5 小時',go:'下晝行獨克宗古城嘅青石板路同藏式民居，上龜山公園，要幾個人合力先推得郁世界最大嘅轉經筒。夜晚去月光廣場，同本地人一齊跳鍋莊（打跳）。如果想順路睇虎跳峽，就改包車（車程較長）。',eat:'犛牛肉火鍋、青稞餅、酥油茶',stay:'獨克宗古城（2 晚）',fee:'虎跳峽 ¥45（8:00–17:00）',tip:'香格里拉約 3300 米，當晚唔好飲酒、唔好沖涼太耐。'},
+ {t:'普達措 + 松贊林寺',s:'高山湖、納帕海、小布達拉宮',go:'朝早直奔普達措國家公園（玩 3 至 4 個鐘），行木棧道睇高山湖、牧場同原始森林；車程約半個鐘去松贊林寺（「小布達拉宮」，金頂好震撼）；再去納帕海草甸騎馬，夏天最靚。夜晚飛返昆明。',eat:'藏式石鍋雞',fee:'普達措 ¥138（8:00–16:30）；松贊林寺 ¥90（7:30–18:00）；納帕海免費',tip:'高原上唔好跑，行慢啲；幾個點之間要搭車，8 個人包一日車最方便。'},
+ {t:'昆明 → 返程',s:'斗南花市、雲南省博物館',go:'朝早去斗南花市（大扎鮮花幾蚊人仔）或者雲南省博物館，之後飛返 Brisbane。',eat:'最後一碗過橋米線、鮮花餅手信',tip:'鮮花餅保質期短，臨走先買；肉類手信入唔到澳洲。'}]},
 {id:'cy',n:'川渝火鍋',c:'#d7263d',tag:'火鍋、熊貓、九寨溝、山城夜景',one:'最平又最好食嘅一條線。成都睇熊貓、飲茶掏耳，九寨溝夠涼又靚，重慶夜景同輕軌穿樓好有電影感。九綿高速通車之後，成都去九寨溝快咗好多。',
  temp:'成渝 30–38°C，九寨溝 19–29°C',pace:'輕鬆',alt:'九寨溝 2000–3100 米',cost:'¥3500–5500',lamb:'好友好',sell:'火鍋、熊貓、九寨溝',
  m:{涼爽:2,輕鬆:4,風景:4,食:5,唔食羊:5},
@@ -315,13 +317,13 @@ const renderDetail=()=>{const r=R.find(x=>x.id===cur);document.documentElement.s
  <div class="pnav"><button type="button" data-ph="-1" aria-label="上一張相">←</button><button type="button" data-ph="1" aria-label="下一張相">→</button></div>
  <div class="rbody"><div><div class="tlbar"><h3>逐日行程</h3><button type="button" id="all">${openDays.size===10?'全部收埋':'全部打開'}</button></div>
  <ol class="tl">${r.d.map((d,i)=>`<li><details data-i="${i}" ${openDays.has(i)?'open':''}><summary><span class="dn">${i+1}</span><b>${d.t}</b><small>${d.s}</small></summary>
- <div class="more"><p><b>玩咩</b>${d.go}</p><p><b>食咩</b>${d.eat}</p><div class="tip">💡 ${d.tip}</div></div></details></li>`).join('')}</ol></div>
+ <div class="more"><p><b>玩咩</b>${d.go}</p><p><b>食咩</b>${d.eat}</p>${d.stay?`<p><b>住</b>${d.stay}</p>`:''}${d.fee?`<p><b>門票</b>${d.fee}</p>`:''}<div class="tip">💡 ${d.tip}</div></div></details></li>`).join('')}</ol></div>
  <aside class="side"><div class="box"><h4>投呢條線</h4>${voteBtns(r)}<div class="vhint">${myName?'以 '+esc(myName)+' 身份投票':'未揀名，撳落去會帶你去揀名'}</div></div>
  <div class="box"><h4>評分</h4>${KEYS.map(k=>`<div class="meter"><span>${k}</span>${dots(r.m[k],r.c)}</div>`).join('')}</div>
  <div class="box"><h4>點解揀佢</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="box"><h4>要留意</h4><ul>${r.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="box"><h4>要提早訂</h4><ul>${r.book.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="box"><h4>睇真實相同攻略</h4><div class="links">${r.city.map(c=>`<a href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c[2]+' 7月 攻略')}" target="_blank" rel="noopener">${c[2]} 小紅書 ↗</a>`).join('')}<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.city.map(c=>c[2]).join(' '))}" target="_blank" rel="noopener">Google 圖片 ↗</a></div></div></aside></div>`;};
+ ${r.alt?`<div class="box"><h4>可以換嘅玩法</h4><ul>${r.alt.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${r.ref?`<div class="box"><h4>參考咗嘅小紅書帖</h4><ul>${r.ref.map(x=>`<li><b>${x[0]}</b>：${x[1]}</li>`).join('')}</ul><div class="vhint">價錢係帖入面寫嘅，出發前再 check</div></div>`:''}<div class="box"><h4>睇真實相同攻略</h4><div class="links">${r.city.map(c=>`<a href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c[2]+' 7月 攻略')}" target="_blank" rel="noopener">${c[2]} 小紅書 ↗</a>`).join('')}<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.city.map(c=>c[2]).join(' '))}" target="_blank" rel="noopener">Google 圖片 ↗</a></div></div></aside></div>`;};
 
 const renderVote=()=>{const list=Object.entries(votes),my=mine();
  $('me').innerHTML=PPL.map(n=>`<button type="button" data-me="${n}" aria-pressed="${n===myName}">${n}</button>`).join('');
