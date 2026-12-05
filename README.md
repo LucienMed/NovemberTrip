@@ -30,3 +30,10 @@
 - 未填 `config.js` 嘅話，網站會用「示範模式」，資料只會留喺嗰部機。
 - 想改行程內容（活動、時間、連結），喺 `index.html` 入面搵 `const DAYS=` 改就得。
 - 想清空重新嚟過：Supabase → Table Editor → `trip`，改 `state` 欄。
+
+## 7月中國行投票頁（`july/`）
+
+- 網址：GitHub Pages 根目錄加 `/july/`。
+- 用同一個 Supabase project，資料喺 `july_votes` 表（每人一行）。
+- 相片由瀏覽器即時向 Wikipedia API 攞（Wikimedia Commons 圖片），每張相都有連結去作者同授權。
+- 想改路線內容，喺 `july/index.html` 搵 `const R=` 改。
