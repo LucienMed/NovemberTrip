@@ -60,15 +60,16 @@ input,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(
 .bar span{display:block;height:100%;transition:width .5s}.bar .ok{opacity:.35}
 .row em{font-style:normal;font-size:14px;color:var(--mut);text-align:right;white-space:nowrap}
 .who{font-size:13px;color:var(--mut);grid-column:2/-1;margin-top:-6px}
-.me{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:20px;max-width:520px}
+.me{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.me button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.wait{font-size:14px;color:var(--mut);margin-top:12px}
 .status{margin-top:10px;font-size:14px;color:var(--mut)}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2 id="leadline">投票結果</h2>
-  <p class="lead">實色係首選，淺色係「都可以」。首選計 2 分，都可以計 1 分。</p>
-  <div class="me"><input id="nick" maxlength="20" placeholder="你個名（例如：Leo）" aria-label="你個名"><button id="saveNick" type="button">確認</button></div>
+  <p class="lead">先撳你個名（用另一部機都係撳返同一個名）。實色係首選，淺色係「都可以」。首選計 2 分，都可以計 1 分。</p>
+  <div class="me" id="me" role="group" aria-label="你係邊個"></div>
   <div class="status" id="status">連接緊投票系統…</div>
   <div class="tally" id="tally"></div>
+  <div class="wait" id="wait"></div>
 </div></section>
 
 <style>
@@ -202,7 +203,7 @@ const renderRoutes=()=>{const my=mine();
  <div class="acts"><button type="button" data-top="${r.id}" aria-pressed="${top}" style="${top?'background:'+r.c:''}">${top?'✓ 我最想去':'我最想去'}</button>
  <button type="button" data-ok="${r.id}" aria-pressed="${ok}" style="${ok?'background:'+r.c:''}">${ok?'✓ 都可以':'都可以'}</button></div></div></div></article>`}).join('');};
 
-const names=id=>votes[id]?.name||'未有名';
+const names=id=>votes[id]?.name||id.replace('july2027-','');
 const renderTally=()=>{const list=Object.entries(votes);
  const sc=R.map(r=>{const t=list.filter(([,v])=>v.top===r.id),o=list.filter(([,v])=>v.top!==r.id&&(v.ok||[]).includes(r.id));return{r,t,o,s:t.length*2+o.length}});
  const max=Math.max(2,...sc.map(x=>x.s)),best=[...sc].sort((a,b)=>b.s-a.s)[0];
@@ -211,18 +212,20 @@ const renderTally=()=>{const list=Object.entries(votes);
   ${x.t.length+x.o.length?`<div class="who">首選：${x.t.map(([id])=>esc(names(id))).join('、')||'冇'}；都可以：${x.o.map(([id])=>esc(names(id))).join('、')||'冇'}</div>`:''}</div>`).join('');
  const ns=list.filter(([,v])=>v.note);
  $('notes').innerHTML=ns.length?ns.map(([id,v])=>`<li><small>${esc(names(id))}</small>${esc(v.note)}</li>`).join(''):'<li><small>未有留言</small>第一個留言啦。</li>';};
-const render=()=>{renderRoutes();renderTally();};
-render();
-
+const render=()=>{renderRoutes();renderTally();renderMe();};
 let writing=false;
 const CFG=window.TRIP_CONFIG||{};const API=CFG.url?CFG.url.replace(/\/$/,'')+'/rest/v1/july_votes':'';
 const H={apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'};
-try{myId=localStorage.getItem('julyId')}catch(e){}
-if(!myId){myId='u'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('julyId',myId)}catch(e){}}
+const PPL=['Thomas','Lucien','Jessica','Tiffany','Lincoln','Parco','Steven','Q'];
+const pid=n=>'july2027-'+n;let myName='';try{myName=localStorage.getItem('julyName')||''}catch(e){}
+if(!PPL.includes(myName))myName='';myId=myName?pid(myName):null;
+const renderMe=()=>{$('me').innerHTML=PPL.map(n=>`<button type="button" data-me="${n}" aria-pressed="${n===myName}">${n}</button>`).join('');
+ const done=PPL.filter(n=>votes[pid(n)]&&votes[pid(n)].top);const not=PPL.filter(n=>!done.includes(n));
+ $('wait').textContent=not.length?`未揀首選：${not.join('、')}`:'全部人都投咗 🎉';};
 const save=async patch=>{
  if(!API){$('status').textContent='投票系統未設定好。';return}
- const cur=mine();const next={...cur,...patch};
- if(!next.name){$('status').textContent='請先喺上面填你個名再撳確認。';$('nick').focus();return}
+ if(!myName){$('status').textContent='請先喺上面撳你個名。';$('me').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const cur=mine();const next={...cur,...patch,name:myName};
  if(writing)return;writing=true;votes[myId]=next;render();
  try{const r=await fetch(API+'?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:myId,name:next.name,top:next.top,ok:next.ok,note:next.note,updated_at:new Date().toISOString()})});
   $('status').textContent=r.ok?'已經記低 ✓':'記唔到，遲啲再試。'}
@@ -231,7 +234,7 @@ const save=async patch=>{
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.top){const id=b.dataset.top,cur=mine();save({top:cur.top===id?'':id,ok:cur.ok.filter(x=>x!==id)})}
  else if(b.dataset.ok){const id=b.dataset.ok,cur=mine();if(cur.top===id)return;save({ok:cur.ok.includes(id)?cur.ok.filter(x=>x!==id):[...cur.ok,id]})}});
-$('saveNick').addEventListener('click',()=>{const n=$('nick').value.trim().slice(0,20);if(n)save({name:n})});
+$('me').addEventListener('click',e=>{const b=e.target.closest('button[data-me]');if(!b)return;myName=b.dataset.me;myId=pid(myName);try{localStorage.setItem('julyName',myName)}catch(x){}render();$('status').textContent=`你好 ${myName}，揀好會自動記低。`});
 $('nf').addEventListener('submit',e=>{e.preventDefault();save({note:$('nt').value.trim().slice(0,200)});$('nt').value=''});
 $('copy').addEventListener('click',async()=>{const list=Object.values(votes);
  const txt='7月中國行投票結果\n'+R.map(r=>{const t=list.filter(v=>v.top===r.id).length,o=list.filter(v=>v.top!==r.id&&(v.ok||[]).includes(r.id)).length;return `${r.n}：首選 ${t}，都可以 ${o}（${t*2+o} 分）`}).join('\n');
@@ -240,10 +243,9 @@ $('copy').addEventListener('click',async()=>{const list=Object.values(votes);
 const pull=async()=>{if(!API||writing)return;try{const r=await fetch(API+'?select=id,name,top,ok,note&order=updated_at.asc',{headers:H});if(!r.ok)throw 0;const rows=await r.json();
  const o={};for(const v of rows)o[v.id]={name:String(v.name||'').slice(0,20),top:String(v.top||''),ok:Array.isArray(v.ok)?v.ok.map(String):[],note:String(v.note||'').slice(0,200)};
  if(!writing){votes=o;render()}
- const my=votes[myId];if(my&&my.name&&document.activeElement!==$('nick'))$('nick').value=my.name;
- $('status').textContent=my&&my.name?`你好 ${my.name}，揀好會自動記低。`:'填你個名，撳確認，再揀路線。';
+ $('status').textContent=myName?`你好 ${myName}，揀好會自動記低。`:'先撳你個名，再揀路線。';
 }catch(e){$('status').textContent='暫時讀唔到投票結果，等陣自動再試。'}};
-pull();setInterval(pull,8000);loadImgs();
+render();pull();setInterval(pull,8000);loadImgs();
 }
 </script>
 </body>
