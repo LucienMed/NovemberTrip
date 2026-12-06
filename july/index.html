@@ -75,6 +75,8 @@ input{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);pad
 .vbar button{min-height:46px;padding:0 14px;white-space:nowrap}
 .vbar button[aria-pressed=true]{background:var(--rc);color:#fff;border-color:transparent}
 body{padding-bottom:84px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:15px;max-width:min(92vw,420px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
 </style>
 <nav class="nav" aria-label="路線"><div class="wrap" id="nav"></div></nav>
 <div class="modal" id="who" role="dialog" aria-modal="true" aria-labelledby="whoT" hidden><div class="mbox">
@@ -84,6 +86,7 @@ body{padding-bottom:84px}
   <button type="button" class="mskip" id="mskip">住先，我只係睇睇</button>
 </div></div>
 <div class="vbar" id="vbar"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <style>
 .cmp{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
@@ -428,6 +431,14 @@ const save=async patch=>{
   $('status').textContent=r.ok?'已經記低 ✓':'記唔到，遲啲再試。'}catch(e){$('status').textContent='網絡有問題，記唔到，遲啲再試。'}
  writing=false;};
 
+let tT=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3500)};
+document.addEventListener('click',async e=>{const x=e.target.closest('a.xhs');if(!x)return;let k='';try{k=new URL(x.href).searchParams.get('keyword')||''}catch(_){}if(!k)return;
+ e.preventDefault();let ok=false;try{await navigator.clipboard.writeText(k);ok=true}catch(_){}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+ toast(ok?`已複製「${k}」，如果冇自動開小紅書，就喺小紅書搜尋貼上`:`喺小紅書搜尋：${k}`);
+ if(ios)location.href='xhsdiscover://search_result?keyword='+encodeURIComponent(k);
+ else if(and)location.href='xhsdiscovery://search_result?keyword='+encodeURIComponent(k);
+ else window.open(x.href,'_blank','noopener');},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-top],[data-ok],[data-me],[data-who],[data-tab],#all,#mskip');if(!t){if(e.target===$('who')&&myName)closeWho();return}
  if(t.dataset.go){e.preventDefault();history.replaceState(null,'','#'+t.dataset.go);go(t.dataset.go);if(t.closest('.map,.cmp'))$('detail').scrollIntoView();}
  else if(t.dataset.top){const id=t.dataset.top,m=mine();save({top:m.top===id?'':id,ok:m.ok.filter(x=>x!==id)})}
