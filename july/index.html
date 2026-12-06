@@ -126,6 +126,10 @@ body{padding-bottom:84px}
 .gcard{border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .gcard .im{aspect-ratio:4/3;position:relative;background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 40%,#000))}
 .gcard .im img{width:100%;height:100%;object-fit:cover;display:block}
+.strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.cnt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;pointer-events:none}
 .gcard .im .cr{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;text-decoration:none}
 .gcard .im .ph0{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:.8;font-size:14px}
 .gcard h4{margin:0;padding:12px 14px 4px;font-size:18px}
@@ -345,7 +349,7 @@ const WIKI={'昆明':['Dianchi','Kunming'],'大理':['Erhai','Dali City'],'麗�
 '西寧':['Kumbum Monastery','Xining'],'青海湖':['Qinghai Lake'],'茶卡':['Chaka Salt Lake','Qarhan Salt Lake'],'大柴旦':['Da Qaidam','Da Qaidam Town'],'敦煌':['Mogao Caves','Dunhuang'],'嘉峪關':['Jiayu Pass'],'張掖':['Zhangye National Geopark','Zhangye'],'祁連':['Qilian Mountains','Qilian County']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const IMG={};let votes={},cur=(location.hash.slice(1)&&R.find(r=>r.id===location.hash.slice(1)))?location.hash.slice(1):'yn',writing=false;
+const IMG={},IMGS={},CQ={'昆明':'Dianchi Kunming','大理':'Erhai Lake Dali','麗江':'Lijiang old town','香格里拉':'Shangri-La Yunnan','成都':'Chengdu panda','松潘':'Songpan ancient town','九寨溝':'Jiuzhaigou','重慶':'Hongyadong Chongqing','武隆':'Wulong Three Natural Bridges','瀋陽':'Mukden Palace','長春':'Puppet Emperor Palace Changchun','長白山':'Changbai Mountain Heaven Lake','延吉':'Yanji','哈爾濱':'Harbin Central Street','烏魯木齊':'Urumqi','獨山子':'Duku Highway','那拉提':'Nalati grassland','特克斯':'Tekes county','夏塔':'Xiata Zhaosu','伊寧':'Yining Xinjiang','賽里木湖':'Sayram Lake','西寧':'Kumbum Monastery','青海湖':'Qinghai Lake','茶卡':'Chaka Salt Lake','大柴旦':'Da Qaidam','敦煌':'Mogao Caves','嘉峪關':'Jiayu Pass','張掖':'Zhangye Danxia','祁連':'Qilian Mountains'};let votes={},cur=(location.hash.slice(1)&&R.find(r=>r.id===location.hash.slice(1)))?location.hash.slice(1):'yn',writing=false;
 const pid=n=>'july2027-'+n;let myName='';try{myName=localStorage.getItem('julyName')||''}catch(e){}if(!PPL.includes(myName))myName='';
 const mine=()=>votes[pid(myName)]||{top:'',ok:[],note:''};
 const dots=(v,c)=>`<span class="dots">${[1,2,3,4,5].map(n=>`<i style="${n<=v?'background:'+c:''}"></i>`).join('')}</span>`;
@@ -366,7 +370,13 @@ const renderNav=()=>{$('nav').innerHTML=R.map(r=>`<a href="#${r.id}" data-go="${
 const renderCmp=()=>{$('cmpc').innerHTML=R.map(r=>`<a href="#${r.id}" data-go="${r.id}"><div class="ct" style="background:${r.c}">${r.n}</div><dl><dt>天氣</dt><dd>${r.temp}</dd><dt>節奏</dt><dd>${r.pace}</dd><dt>海拔</dt><dd>${r.alt}</dd><dt>每人</dt><dd>${r.cost}</dd><dt>唔食羊</dt><dd>${r.lamb}</dd><dt>賣點</dt><dd>${r.sell}</dd></dl></a>`).join('');$('cmp').innerHTML=R.map(r=>`<tr><td data-l="路線"><a href="#${r.id}" data-go="${r.id}" style="color:inherit;text-decoration:none"><i style="background:${r.c}"></i>${r.n}</a></td><td data-l="天氣">${r.temp}</td><td data-l="節奏">${r.pace}</td><td data-l="海拔">${r.alt}</td><td data-l="每人預算" class="num">${r.cost}</td><td data-l="唔食羊">${r.lamb}</td><td data-l="最大賣點">${r.sell}</td></tr>`).join('');};
 const photo=n=>{const i=IMG[n];return `<figure>${i?`<img src="${esc(i.src)}" alt="${esc(n)}" loading="lazy"><a class="cr" href="${esc(i.file)}" target="_blank" rel="noopener">© Wikimedia</a>`:''}<figcaption>${esc(n)}</figcaption></figure>`};
 const voteBtns=r=>{const my=mine(),top=my.top===r.id,ok=my.ok.includes(r.id);return `<div class="vote"><button type="button" data-top="${r.id}" aria-pressed="${top}">${top?'✓ 首選':'我最想去'}</button><button type="button" data-ok="${r.id}" aria-pressed="${ok}">${ok?'✓ 都可以':'都可以'}</button></div>`};
-const gcard=(n,r)=>{const i=IMG[n];return `<div class="gcard"><div class="im">${i?`<img src="${esc(i.src)}" alt="${esc(n)}" loading="lazy"><a class="cr" href="${esc(i.file)}" target="_blank" rel="noopener">© Wikimedia</a>`:`<span class="ph0">${imgTried?'暫時冇相，撳小紅書睇':'載入緊相片…'}</span>`}</div><h4>${esc(n)}</h4><div class="gl"><a class="xhs" href="${XHS(n+' 7月 攻略')}" target="_blank" rel="noopener">小紅書攻略 ↗</a><a class="xhs alt" href="${XHS(n+' 美食')}" target="_blank" rel="noopener">美食 ↗</a><a class="xhs alt" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Google 相 ↗</a></div></div>`};
+const pics=n=>{const out=[],seen=new Set();for(const i of [IMG[n],...(IMGS[n]||[])])if(i&&!seen.has(i.file)){seen.add(i.file);out.push(i)}return out.slice(0,5)};
+const gcard=(n,r)=>{const L=pics(n);return `<div class="gcard"><div class="im">${L.length?`<div class="strip">${L.map(i=>`<div class="sl"><img src="${esc(i.src)}" alt="${esc(n)}" loading="lazy"><a class="cr" href="${esc(i.file)}" target="_blank" rel="noopener">© Wikimedia</a></div>`).join('')}</div>${L.length>1?`<span class="cnt">← 掃 ${L.length} 張 →</span>`:''}`:`<span class="ph0">${imgTried&&IMGS[n]?'暫時冇相，撳小紅書睇':'載入緊相片…'}</span>`}</div><h4>${esc(n)}</h4><div class="gl"><a class="xhs" href="${XHS(n+' 7月 攻略')}" target="_blank" rel="noopener">小紅書攻略 ↗</a><a class="xhs alt" href="${XHS(n+' 美食')}" target="_blank" rel="noopener">美食 ↗</a><a class="xhs alt" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Google 相 ↗</a></div></div>`};
+const loadCommons=async()=>{const r=R.find(x=>x.id===cur);const need=r.city.map(c=>c[2]).filter(n=>!IMGS[n]&&CQ[n]);if(!need.length)return;
+ await Promise.all(need.map(async n=>{IMGS[n]=[];try{const u='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch='+encodeURIComponent('filetype:bitmap '+CQ[n])+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*';
+  const j=await (await fetch(u)).json();const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+  IMGS[n]=pg.map(x=>(x.imageinfo||[])[0]).filter(i=>i&&i.thumburl&&/jpeg|png|webp/.test(i.mime||'')&&/^https:/.test(i.thumburl)).slice(0,4).map(i=>({src:i.thumburl,file:i.descriptionurl}))}catch(e){}}));
+ if(tab==='pics'&&R.find(x=>x.id===cur)===r)renderDetail();};
 let openDays=new Set([0]);
 const renderDetail=()=>{const r=R.find(x=>x.id===cur);document.documentElement.style.setProperty('--rc',r.c);
  const T=[['plan','📅 行程'],['pics','📷 相片'],['info','ℹ️ 資料']];
@@ -423,7 +433,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-
  else if(t.dataset.me){myName=t.dataset.me;try{localStorage.setItem('julyName',myName)}catch(x){}closeWho();render();$('status').textContent=`你好 ${myName}，揀好會自動記低。`;if(pendingVote){const pv=pendingVote;pendingVote=null;save(pv)}}
  else if(t.dataset.who){openWho()}
  else if(t.id==='mskip'){pendingVote=null;closeWho()}
- else if(t.dataset.tab){tab=t.dataset.tab;renderDetail();if(tab==='pics')loadImgs();const sg=document.querySelector('.seg');if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:'start'})}
+ else if(t.dataset.tab){tab=t.dataset.tab;renderDetail();if(tab==='pics'){loadImgs();loadCommons()}const sg=document.querySelector('.seg');if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:'start'})}
  else if(t.id==='all'){const r=R.find(x=>x.id===cur);openDays=openDays.size===r.d.length?new Set():new Set(r.d.map((_,i)=>i));renderDetail();}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.i){const i=+d.dataset.i;d.open?openDays.add(i):openDays.delete(i);const b=$('all');if(b)b.textContent=openDays.size===10?'全部收埋':'全部打開'}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('who').hidden){pendingVote=null;closeWho()}});
