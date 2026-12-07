@@ -300,9 +300,9 @@ const DAYS=[
   {n:'買外賣返 Leo 屋企食',d:'坐低抖下先，最唔辛苦',w:'mb',e:0,ic:'rest'}]},
  {a:14,b:14.5,f:'揸車去 Indooroopilly Airbnb',x:'14、15 號晚住 Brisbane，16 號先去黃金海岸',ic:'car'},
  {a:15,b:18,f:'Brisbane Airbnb check-in，休息',x:'128 Station Road Unit 4, Indooroopilly QLD 4068。Unit 4 車房有 1 個車位；樓下有訪客車位（留一個位畀人掉頭），夜晚街邊通常都有位',ic:'rest',m:'128 Station Road Unit 4, Indooroopilly QLD 4068'},
- {a:18.5,b:20.5,id:'s14d',q:'第一晚點過？',o:[
-  {n:'海邊散步，簡單晚餐',d:'飛完機，早啲瞓',w:'gmb',e:1,ic:'beach'},
-  {n:"Hurricane's Grill（Surfers Paradise）",d:'⚠️ 14 號改咗住 Brisbane，呢個訂位要改去 16 或 17 號，或者改訂 Brisbane 分店。燒肉、豬肋骨，小紅書食評畀最高分',w:'dmb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise"},
+ {a:18.5,b:20.5,id:'s14d',q:'第一晚點過？（Brisbane）',o:[
+  {n:'附近簡單晚餐，早啲瞓',d:'Indooroopilly Shopping Centre 有好多餐廳，Airbnb 附近',w:'gmb',e:1,ic:'bowl',m:'Indooroopilly Shopping Centre'},
+  {n:"Hurricane's Grill（Surfers Paradise）",d:'已改去 17 號晚，睇 17 號',w:'dmb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise"},
   {n:'The Star 食飯，爸爸小試牛刀',d:'喺 Broadbeach，對面就係 Pacific Fair',w:'db',e:2,ic:'chips',m:'The Star Gold Coast'}]}]},
 {dd:15,wd:'二',tt:'Leo 畢業禮',ev:[0],items:[
  {a:10.75,b:11.25,f:'揸車去 UQ St Lucia',x:'由 Indooroopilly 大約 10 分鐘（4 公里左右），繁忙時間 15 至 20 分鐘。UQ 建議泊 P10 停車場（UQ Centre 隔籬），畢業日車位緊張，早啲到',ic:'car'},
@@ -347,10 +347,11 @@ const DAYS=[
   {n:'The Star 再戰',d:'爸爸專場',w:'d',e:1,ic:'chips',m:'The Star Gold Coast'},
   {n:'Airbnb 休息',d:'養精蓄銳',w:'gm',e:0,ic:'rest'},
   {n:'Paradise Country 農場',d:'澳洲農場動物，有樹熊早餐（要預訂）',w:'gmb',e:1,ic:'koala',m:'Paradise Country Oxenford'}]},
- {a:17.5,b:21,id:'s17n',q:'最後一晚？',o:[
+ {a:18.5,b:21,id:'s17n',q:'最後一晚？',o:[
   {n:'Airbnb BBQ（姑姐 plan）',d:'屋企人自己傾偈最舒服',w:'gmdb',e:1,ic:'bbq'},
   {n:'Movie World White Christmas',d:'17號有開，5:30pm 至 8:30pm；燈飾、巡遊，要另外買飛',w:'gmb',e:2,ic:'tree',u:'https://whitechristmas.com.au',m:'Warner Bros. Movie World'},
-  {n:'Miami Marketta 夜市',d:'世界各地街頭小食加 live music，唔使訂位',w:'gmb',e:1,ic:'market',u:'https://www.miamimarketta.com'}]},
+  {n:'Miami Marketta 夜市',d:'世界各地街頭小食加 live music，唔使訂位',w:'gmb',e:1,ic:'market',u:'https://www.miamimarketta.com'},
+  {n:"Hurricane's Grill（Surfers Paradise）",d:'✓ 已訂 5 位（由 14 號改過嚟）。燒肉、豬肋骨，全家最後一晚',w:'gmdb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise",u:'https://www.hurricanesgrillandbar.com.au'}]},
  {a:12.25,b:16.5,w:'gmdb',f:'Wave Break Island 浮潛團（Queensland Scuba Diving）',x:'✓ 已買：4 個浮潛 + 1 個觀察者（ExperienceOz），唔可以退款或者改期。12:30 出發，大約 4 個鐘；12:15 或之前到 19 Karloo Street, Surfers Paradise。出發時間跟潮水變，出發前一兩日打 (07) 5526 7722 再確認時間同接送。帶泳衣、毛巾、防曬、帽；浮潛用具包埋，可以餵魚',ic:'snorkel',tk:'T',m:'19 Karloo Street, Surfers Paradise QLD 4217',links:[{t:'Queensland Scuba Diving 浮潛團',u:'https://www.experienceoz.com.au/en/gold-coast/qld-scuba-snorkelling'}]},
  {a:9,b:10.5,w:'gmdb',f:'水上電單車導賞團（Odyssey Jetski Tours）',x:'✓ 已買：3 部水上電單車，每部最多 2 人，1 個鐘導賞（ExperienceOz），唔可以退款或者改期。9:30 出發，9:00 前到 158 Ferny Avenue, Surfers Paradise 報到，要帶相片身份證明同電話。最遲 15 號打 0437 408 413 確認（要提早 48 個鐘）。玩完直接去食早午餐，再去 12:15 浮潛',ic:'beach',tk:'T',m:'158 Ferny Avenue, Surfers Paradise QLD 4217'}]},
 {dd:18,wd:'五',tt:'動物園、送機',ev:[2],items:[
@@ -447,7 +448,7 @@ const EVS=[
 DAYS.forEach(d=>{d.leg=d.leg||'gc';d.ppl=d.ppl||'gmdb'});
 const LEGS=[{k:'gc',n:'Brisbane・黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
 const SLOTS=[];DAYS.forEach(d=>d.items.forEach(i=>{if(i.id){i.ppl=d.ppl;SLOTS.push(i)}}));
-const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
+const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F',3:'B'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
 SLOTS.forEach(sl=>Object.entries(TK[sl.id]||{}).forEach(([i,v])=>sl.o[i].tk=v));
 DAYS[1].items[2].tk='B';
 const TKL={T:'要買飛',B:'要訂位',F:'免費／唔使訂'};
