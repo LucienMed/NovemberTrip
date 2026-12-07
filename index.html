@@ -300,8 +300,8 @@ const DAYS=[
   {n:'買外賣返 Leo 屋企食',d:'坐低抖下先，最唔辛苦',w:'mb',e:0,ic:'rest'}]},
  {a:14,b:14.5,f:'揸車去 Indooroopilly Airbnb',x:'14、15 號晚住 Brisbane，16 號先去黃金海岸',ic:'car'},
  {a:15,b:18,f:'Brisbane Airbnb check-in，休息',x:'128 Station Road Unit 4, Indooroopilly QLD 4068。Unit 4 車房有 1 個車位；樓下有訪客車位（留一個位畀人掉頭），夜晚街邊通常都有位',ic:'rest',m:'128 Station Road Unit 4, Indooroopilly QLD 4068'},
- {a:18.5,b:20.5,id:'s14d',q:'第一晚點過？（Brisbane）',o:[
-  {n:'附近簡單晚餐，早啲瞓',d:'Indooroopilly Shopping Centre 有好多餐廳，Airbnb 附近',w:'gmb',e:1,ic:'bowl',m:'Indooroopilly Shopping Centre'},
+ {a:18.5,b:20.5,id:'s14d',q:'第一晚晚飯',o:[
+  {n:'海底撈火鍋（Brisbane CBD）',d:'140 Elizabeth St Level 1（Q+A），由 Indooroopilly 揸車大約 15 至 20 分鐘，或者喺 Indooroopilly 站坐火車去 Central 再行過去。每日 11:30am 開到深夜；5 個人建議預早訂位。市區泊車可以用 Wilson 或者商場停車場',w:'gmdb',e:1,ic:'bowl',m:'Haidilao Hotpot, 140 Elizabeth St, Brisbane City QLD 4000'},
   {n:"Hurricane's Grill（Surfers Paradise）",d:'已改去 17 號晚，睇 17 號',w:'dmb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise"},
   {n:'The Star 食飯，爸爸小試牛刀',d:'喺 Broadbeach，對面就係 Pacific Fair',w:'db',e:2,ic:'chips',m:'The Star Gold Coast'}]}]},
 {dd:15,wd:'二',tt:'Leo 畢業禮',ev:[0],items:[
@@ -448,7 +448,7 @@ const EVS=[
 DAYS.forEach(d=>{d.leg=d.leg||'gc';d.ppl=d.ppl||'gmdb'});
 const LEGS=[{k:'gc',n:'Brisbane・黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
 const SLOTS=[];DAYS.forEach(d=>d.items.forEach(i=>{if(i.id){i.ppl=d.ppl;SLOTS.push(i)}}));
-const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F',3:'B'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
+const TK={s14d:{0:'B',1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F',3:'B'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
 SLOTS.forEach(sl=>Object.entries(TK[sl.id]||{}).forEach(([i,v])=>sl.o[i].tk=v));
 DAYS[1].items[2].tk='B';
 const TKL={T:'要買飛',B:'要訂位',F:'免費／唔使訂'};
