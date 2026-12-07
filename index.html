@@ -393,8 +393,7 @@ const DAYS=[
   {n:'Chadstone 購物中心',d:'墨爾本最大型商場，坐火車去',w:'m',e:1,ic:'bag',m:'Chadstone Shopping Centre'},
   {n:'Brighton 彩色沙灘小屋、St Kilda',d:'影相一流，St Kilda 有海邊 cafe',w:'g',e:1,ic:'beach',m:'Brighton Bathing Boxes'},
   {n:'休息日',d:'聖誕前抖返夠',w:'m',e:0,ic:'rest'}]},
- {a:19.5,b:22.5,id:'s23n',q:'23 號夜晚？',o:[
-  {n:'My Fair Lady 音樂劇（7:30pm）',d:'Arts Centre Melbourne，大約 3 小時，全英文；23 號亦有 2pm 場。由 $89 起',w:'gm',e:1,ic:'city',u:'https://opera.org.au/productions/my-fair-lady-melbourne',m:'Arts Centre Melbourne'},
+ {a:18.5,b:21,id:'s23n',q:'23 號夜晚？',o:[
   {n:'唐人街晚飯',d:'Little Bourke Street',w:'gm',e:1,ic:'bowl',m:'Melbourne Chinatown Little Bourke Street'},
   {n:'早啲休息',d:'',w:'m',e:0,ic:'rest'}]}]},
 {dd:24,wd:'四',tt:'平安夜',leg:'mel',ppl:'gml',ev:[3],items:[
@@ -445,7 +444,7 @@ const EVS=[
 DAYS.forEach(d=>{d.leg=d.leg||'gc';d.ppl=d.ppl||'gmdb'});
 const LEGS=[{k:'gc',n:'黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
 const SLOTS=[];DAYS.forEach(d=>d.items.forEach(i=>{if(i.id){i.ppl=d.ppl;SLOTS.push(i)}}));
-const TK={s23n:{0:'T'},s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
+const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
 SLOTS.forEach(sl=>Object.entries(TK[sl.id]||{}).forEach(([i,v])=>sl.o[i].tk=v));
 DAYS[1].items[2].tk='B';
 const TKL={T:'要買飛',B:'要訂位',F:'免費／唔使訂'};
