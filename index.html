@@ -292,27 +292,27 @@ const KC={boat:'sea',snorkel:'sea',kayak:'sea',beach:'sea',bag:'pink',chips:'gol
 const col=ic=>`var(--k-${KC[ic]||'gray'})`;
 const MAP=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const DAYS=[
-{dd:14,wd:'一',tt:'到埗',ev:[],items:[
+{dd:14,wd:'一',tt:'到埗・Brisbane',ev:[],items:[
  {a:9,b:11,f:'落機，Brisbane 取車',x:'車已租好，揸去 Leo 屋企；時間跟航班',ic:'plane'},
  {a:12,b:13.5,id:'s14l',q:'Leo 屋企附近食咩？',o:[
   {n:'中菜／燒味飯',d:'第一餐食返熟悉味道',w:'dmb',e:1,ic:'bowl'},
   {n:'簡單 cafe',d:'快食快走，早啲出發',w:'gb',e:1,ic:'cafe'},
   {n:'買外賣返 Leo 屋企食',d:'坐低抖下先，最唔辛苦',w:'mb',e:0,ic:'rest'}]},
- {a:14,b:15.25,f:'揸車去黃金海岸',x:'2pm 出發，車程大約 1 小時',ic:'car'},
- {a:15.25,b:18,f:'Airbnb check-in，休息',x:'4 Clifford Street 17, Surfers Paradise QLD 4217（Surfers Paradise）',ic:'rest',m:'4 Clifford Street 17, Surfers Paradise QLD 4217'},
+ {a:14,b:14.5,f:'揸車去 Indooroopilly Airbnb',x:'14、15 號晚住 Brisbane，16 號先去黃金海岸',ic:'car'},
+ {a:15,b:18,f:'Brisbane Airbnb check-in，休息',x:'128 Station Road Unit 4, Indooroopilly QLD 4068。Unit 4 車房有 1 個車位；樓下有訪客車位（留一個位畀人掉頭），夜晚街邊通常都有位',ic:'rest',m:'128 Station Road Unit 4, Indooroopilly QLD 4068'},
  {a:18.5,b:20.5,id:'s14d',q:'第一晚點過？',o:[
   {n:'海邊散步，簡單晚餐',d:'飛完機，早啲瞓',w:'gmb',e:1,ic:'beach'},
-  {n:"Hurricane's Grill（Surfers Paradise）",d:'燒肉、豬肋骨，小紅書食評畀最高分',w:'dmb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise"},
+  {n:"Hurricane's Grill（Surfers Paradise）",d:'⚠️ 14 號改咗住 Brisbane，呢個訂位要改去 16 或 17 號，或者改訂 Brisbane 分店。燒肉、豬肋骨，小紅書食評畀最高分',w:'dmb',e:1,ic:'bowl',m:"Hurricane's Grill Surfers Paradise"},
   {n:'The Star 食飯，爸爸小試牛刀',d:'喺 Broadbeach，對面就係 Pacific Fair',w:'db',e:2,ic:'chips',m:'The Star Gold Coast'}]}]},
 {dd:15,wd:'二',tt:'Leo 畢業禮',ev:[0],items:[
- {a:7.5,b:9,f:'揸車去 UQ St Lucia',x:'預留 1.5 小時防塞車；UQ 建議泊 P10 停車場（UQ Centre 隔籬）',ic:'car'},
- {a:9.5,b:14.5,f:'畢業典禮，Great Court 影相',x:'UQ Centre；實際時間以 Leo 嘅 UQ email 為準。記得帶花同相機',ic:'cap'},
+ {a:10.75,b:11.25,f:'揸車去 UQ St Lucia',x:'由 Indooroopilly 大約 10 分鐘（4 公里左右），繁忙時間 15 至 20 分鐘。UQ 建議泊 P10 停車場（UQ Centre 隔籬），畢業日車位緊張，早啲到',ic:'car'},
+ {a:11.5,b:15.5,f:'畢業典禮，Great Court 影相',x:'UQ Centre，典禮 12:30pm 開始（嘉賓飛寫），11:30 前到。每人一張 Guest Ticket，入場掃 QR code。記得帶花同相機',ic:'cap'},
  {a:18,b:20,f:'中華街晚飯慶祝',x:'Leo 安排',ic:'bowl'},
  {a:20,b:21.5,id:'s15n',q:'食完飯之後？',o:[
   {n:'City Hall 聖誕燈光 show',d:'King George Square，免費；7:30pm 至午夜每 15 分鐘一場',w:'gmb',e:1,ic:'lights',u:'https://www.brisbane.qld.gov.au/events/city-hall-lights/213006336',m:'King George Square Brisbane'},
   {n:'Queen’s Wharf 行下',d:'河邊新區，The Star Brisbane 都喺度，爸爸開心',w:'db',e:1,ic:'chips',m:'Queen’s Wharf Brisbane'},
-  {n:'直接返黃金海岸',d:'車程大約 1 小時，媽咪車上瞓',w:'m',e:0,ic:'rest'}]},
- {a:21.5,b:22.75,f:'揸車返黃金海岸',x:'定好一個唔飲酒嘅司機',ic:'car'}]},
+  {n:'直接返 Indooroopilly 休息',d:'由市區大約 15 至 20 分鐘',w:'m',e:0,ic:'rest'}]},
+ {a:21.5,b:22,f:'揸車返 Indooroopilly',x:'定好一個唔飲酒嘅司機',ic:'car'}]},
 {dd:16,wd:'三',tt:'行街、螢火蟲',ev:[1],items:[
  {a:8.5,b:12.5,id:'s16a',q:'落水玩咩？',o:[
   {n:'Wave Break Island 浮潛團',d:'約 4 小時，有浮具，唔識游水都得；出發時間跟潮水',w:'gb',e:2,ic:'snorkel',u:'https://experienceoz.com.au/en/gold-coast/qld-scuba-snorkelling'},
@@ -325,7 +325,10 @@ const DAYS=[
   {n:'返 Airbnb 瞓晏覺',d:'落完水抖返夠',w:'m',e:0,ic:'rest'},
   {n:'SkyPoint 觀景台',d:'Surfers Paradise 高空睇成個海岸',w:'gb',e:1,ic:'city',m:'SkyPoint Observation Deck'},
   {n:'Aquaduck 鴨仔船',d:'先喺陸地遊市區，再直接落河變快艇；坐住玩，全家都啱',w:'gmdb',e:0,ic:'boat',m:'Aquaduck Surfers Paradise'}]},
- {a:18,b:22,w:'gm',f:'螢火蟲夜遊：Natural Bridge（姑姐、媽咪）',x:'✓ 已買 2 張（Viator，AU$184），15/12 先扣款；15/12 18:00 前可以免費取消或改期。18:00 喺 Novotel Surfers Paradise（Surfers Paradise Blvd 同 Hanlan St 交界）集合上車，大約 22:00 返；Springbrook 雨林行山徑入洞睇藍光蟲，著好行嘅鞋、帶外套。出發前食定晚飯',ic:'lights',tk:'T',m:'Natural Bridge Springbrook National Park',links:[{t:'Viator：Natural Bridge 螢火蟲洞團',u:'https://www.viator.com/en-AU/tours/Surfers-Paradise/Glow-Worm-Cave-and-Natural-Bridge-Tour-from-Gold-Coast/d22738-2138G37'}]}]},
+ {a:18,b:22,w:'gm',f:'螢火蟲夜遊：Natural Bridge（姑姐、媽咪）',x:'✓ 已買 2 張（Viator，AU$184），15/12 先扣款；15/12 18:00 前可以免費取消或改期。18:00 喺 Novotel Surfers Paradise（Surfers Paradise Blvd 同 Hanlan St 交界）集合上車，大約 22:00 返；Springbrook 雨林行山徑入洞睇藍光蟲，著好行嘅鞋、帶外套。出發前食定晚飯',ic:'lights',tk:'T',m:'Natural Bridge Springbrook National Park',links:[{t:'Viator：Natural Bridge 螢火蟲洞團',u:'https://www.viator.com/en-AU/tours/Surfers-Paradise/Glow-Worm-Cave-and-Natural-Bridge-Tour-from-Gold-Coast/d22738-2138G37'}]},
+ {a:8.5,b:9.25,f:'Brisbane Airbnb 退房',x:'128 Station Road Unit 4, Indooroopilly QLD 4068',ic:'rest'},
+ {a:9.25,b:10.5,f:'揸車去黃金海岸',x:'車程大約 1 小時；行李可以先放車尾',ic:'car'},
+ {a:15,b:15.75,f:'黃金海岸 Airbnb check-in',x:'4 Clifford Street 17, Surfers Paradise QLD 4217。16、17 號晚住黃金海岸，18 號退房',ic:'rest',m:'4 Clifford Street 17, Surfers Paradise QLD 4217'}]},
 {dd:17,wd:'四',tt:'落水日',ev:[1,2],items:[
  {a:7.75,b:8.75,id:'s17a',q:'早餐？',o:[
   {n:'第二轉落水',d:'琴日揀剩嗰樣，或者再出海',w:'gb',e:2,ic:'snorkel'},
@@ -442,7 +445,7 @@ const EVS=[
  {n:'Myer 聖誕櫥窗',w:'即日至 2027年1月5號',d:'墨爾本 Bourke St Myer，今年主題係 Toy Story，免費',ic:'tree',u:'https://www.myer.com.au/content/christmas-windows'},
  {n:'悉尼至荷伯特帆船賽',w:'26號 1pm 起航',d:'起點喺 Nielsen Park 附近；可以岸上或者坐船睇',ic:'boat',u:'https://www.nsw.gov.au/driving-boating-and-transport/boating-and-marine/using-waterways-boating-and-transport-information/boating-on-sydney-harbour/sydney-harbour-major-events/rolex-sydney-to-hobart-yacht-race'}];
 DAYS.forEach(d=>{d.leg=d.leg||'gc';d.ppl=d.ppl||'gmdb'});
-const LEGS=[{k:'gc',n:'黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
+const LEGS=[{k:'gc',n:'Brisbane・黃金海岸',r:'14–18 全家'},{k:'mel',n:'墨爾本',r:'19–24'},{k:'syd',n:'悉尼',r:'25–27'}];
 const SLOTS=[];DAYS.forEach(d=>d.items.forEach(i=>{if(i.id){i.ppl=d.ppl;SLOTS.push(i)}}));
 const TK={s14d:{1:'B'},s15n:{0:'F'},s16a:{0:'B',1:'B',2:'B',3:'F',4:'B'},s16p:{2:'T',3:'T'},s16d:{0:'F',1:'B',2:'B',4:'T'},s17a:{0:'B',3:'B',4:'F',5:'B'},s17l:{0:'B',3:'B'},s17p:{3:'T'},s18z:{0:'T',1:'T',2:'T'},s17n:{1:'T',2:'F'},s19n:{0:'F'},s20d:{0:'B',1:'B',2:'B'},s22d:{1:'F',2:'B'},s23d:{1:'B'},s24a:{0:'F',1:'F'},s24n:{0:'B'},s25n:{0:'B',1:'F',2:'F'},s26a:{1:'F'},s26p:{0:'T',1:'F'},s26n:{1:'T'},s27a:{1:'F',3:'T'}};
 SLOTS.forEach(sl=>Object.entries(TK[sl.id]||{}).forEach(([i,v])=>sl.o[i].tk=v));
